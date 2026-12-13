@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ইমন ও জিনিয়া — শুভ বিবাহ ও বউভাতের আমন্ত্রণ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Galada & Noto Serif Bengali for expressive Bengali calligraphy, Hind Siliguri for clean UI, Cormorant Garamond for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paperBg: '#FAF5EE',
+            paperCard: '#FDF9F2',
+            paperWarm: '#F4ECE0',
+            maroonInk: '#6B161B',
+            maroonDeep: '#4F0E12',
+            maroonThread: '#7C1B21',
+            sepiaText: '#3D2824',
+            sepiaMuted: '#6D544E',
+            goldEmbroidery: '#B5894C',
+            goldWarm: '#D6AE66',
+            haldiGold: '#D99B26',
+            mehendiGreen: '#556B2F',
+            postboxRed: '#B93429'
+          },
+          fontFamily: {
+            bnCalligraphy: ['"Galada"', '"Noto Serif Bengali"', 'cursive'],
+            bnSerif: ['"Noto Serif Bengali"', 'serif'],
+            bnSans: ['"Hind Siliguri"', 'sans-serif'],
+            enSerif: ['"Cormorant Garamond"', 'serif']
+          },
+          boxShadow: {
+            envelope: '0 22px 45px -16px rgba(61, 40, 36, 0.25)',
+            cardPaper: '0 10px 30px -10px rgba(61, 40, 36, 0.14)',
+            polaroid: '0 8px 20px -6px rgba(61, 40, 36, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper-bg: #FAF5EE;
+      --maroon: #6B161B;
+      --gold: #B5894C;
+    }
+
+    body {
+      background-color: #FAF5EE;
+      color: #3D2824;
+      overflow-x: hidden;
+      /* Subtle organic cotton/linen paper texture using lightweight CSS radial noise */
+      background-image:
+        radial-gradient(rgba(181, 137, 76, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(107, 22, 27, 0.035) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* Stitched dashed border card aesthetic matching reference */
+    .stitched-paper {
+      background-color: #FDF9F2;
+      border: 1px solid rgba(181, 137, 76, 0.35);
+      box-shadow: 0 12px 32px -12px rgba(61, 40, 36, 0.16);
+      position: relative;
+    }
+
+    .stitched-paper::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1.5px dashed rgba(107, 22, 27, 0.42);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Envelope 3D Stage */
+    .envelope-perspective {
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-flap-hinge {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    /* Realistic 3D Glossy Crimson Wax Seal */
+    .crimson-wax-seal {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #C43A33 0%, #8E1B18 52%, #590D0B 95%);
+      box-shadow:
+        0 8px 18px rgba(59, 10, 10, 0.42),
+        inset 0 3px 5px rgba(255, 196, 188, 0.45),
+        inset 0 -4px 7px rgba(42, 4, 4, 0.72),
+        0 0 0 3px #7A1513,
+        0 0 0 5px rgba(107, 22, 27, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .crimson-wax-seal:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 12px 24px rgba(107, 22, 27, 0.48),
+        inset 0 3px 6px rgba(255, 210, 200, 0.55),
+        0 0 0 3px #8E1B18,
+        0 0 0 6px rgba(181, 137, 76, 0.35);
+    }
+
+    .crimson-wax-seal-inner {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(235, 192, 122, 0.65);
+      box-shadow: inset 0 2px 4px rgba(45, 5, 5, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scroll reveal animations */
+    .story-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .story-reveal.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating motion for couple illustrations */
+    @keyframes softBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-soft-bob {
+      animation: softBob 3.4s ease-in-out infinite;
+    }
+
+    /* Storybook SVG Character Micro-Animations */
+    @keyframes peekBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
+    }
+    @keyframes peekGroomTilt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.8deg); }
+    }
+    @keyframes veilFlutter {
+      0%, 100% { transform: skewX(0deg) scaleX(1); }
+      50% { transform: skewX(-4deg) scaleX(1.04); }
+    }
+    @keyframes joyfulStride {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    @keyframes dangleSwingLeft {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes dangleSwingRight {
+      0%, 100% { transform: rotate(7deg); }
+      50% { transform: rotate(-6deg); }
+    }
+    @keyframes watchCheckNod {
+      0%, 100% { transform: rotate(0deg); }
+      40%, 60% { transform: rotate(4deg) translateY(2px); }
+    }
+    @keyframes footTap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg) translateY(-2px); }
+    }
+    @keyframes heartPulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes haldiApply {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(6px, -4px); }
+    }
+    @keyframes ladleServe {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(-10deg) translateY(5px); }
+    }
+    @keyframes letterDropLoop {
+      0%, 100% { transform: translate(84px, 56px) rotate(-10deg); }
+      50% { transform: translate(98px, 53px) rotate(-4deg); }
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .anim-peek-bride { transform-box: fill-box; transform-origin: bottom center; animation: peekBounce 3.2s ease-in-out infinite; }
+    .anim-peek-groom { transform-box: fill-box; transform-origin: bottom center; animation: peekGroomTilt 3.5s ease-in-out infinite; }
+    .anim-veil { transform-box: fill-box; transform-origin: left center; animation: veilFlutter 2.6s ease-in-out infinite; }
+    .anim-stride { transform-box: fill-box; transform-origin: bottom center; animation: joyfulStride 1.8s ease-in-out infinite; }
+    .anim-stride-delay { transform-box: fill-box; transform-origin: bottom center; animation: joyfulStride 1.8s ease-in-out 0.45s infinite; }
+    .anim-leg-left { transform-box: fill-box; transform-origin: top center; animation: dangleSwingLeft 2.4s ease-in-out infinite; }
+    .anim-leg-right { transform-box: fill-box; transform-origin: top center; animation: dangleSwingRight 2.4s ease-in-out infinite; }
+    .anim-watch-nod { transform-box: fill-box; transform-origin: bottom center; animation: watchCheckNod 2.8s ease-in-out infinite; }
+    .anim-foot-tap { transform-box: fill-box; transform-origin: left center; animation: footTap 0.95s ease-in-out infinite; }
+    .anim-haldi-hand { transform-box: fill-box; transform-origin: left center; animation: haldiApply 2.2s ease-in-out infinite; }
+    .anim-ladle { transform-box: fill-box; transform-origin: top right; animation: ladleServe 2.5s ease-in-out infinite; }
+    .anim-letter-drop { animation: letterDropLoop 2.4s ease-in-out infinite; }
+    .anim-blink { transform-box: fill-box; transform-origin: center; animation: eyeBlink 4.2s infinite; }
+
+    /* Interactive Tap / Hover Storybook Illustration States */
+    .interactive-scene {
+      cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .interactive-scene:hover {
+      transform: scale(1.03);
+    }
+
+    .interactive-scene:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes scenePopBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.08) rotate(-2deg); }
+      55% { transform: scale(0.97) rotate(2deg); }
+      80% { transform: scale(1.03) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .scene-triggered {
+      animation: scenePopBounce 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes floatBurstUp {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.5) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px)), -18px) scale(1.15) rotate(var(--rot, 10deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx2, 0px)), -68px) scale(0.85) rotate(var(--rot2, -12deg));
+      }
+    }
+
+    .burst-particle {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      pointer-events: none;
+      font-size: 18px;
+      z-index: 40;
+      animation: floatBurstUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Polaroid frame styling */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 8px 8px 22px 8px;
+      border-radius: 4px;
+      box-shadow: 0 8px 22px -6px rgba(61, 40, 36, 0.22);
+      border: 1px solid rgba(181, 137, 76, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 14px 28px -8px rgba(107, 22, 27, 0.25);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B5894C;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="font-bnSans text-sepiaText antialiased selection:bg-maroonInk/15 selection:text-maroonInk">
+
+  <!-- Non-blocking Toast Banner -->
+  <div
+    id="toastContainer"
+    role="status"
+    aria-live="polite"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 max-w-[92vw]"
+  >
+    <div class="bg-maroonInk text-paperCard border border-goldWarm/70 px-4 py-2 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
+      <span class="text-goldWarm">✦</span>
+      <span id="toastText">আপডেট সম্পন্ন হয়েছে</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING TOP BAR (Language Toggle অ | EN, Music Toggle, Customize)    -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 pointer-events-none">
+    <div class="max-w-lg mx-auto px-4 pt-3 flex items-center justify-between">
+      <!-- Left: Customize / Edit Button (subtle pill) -->
+      <button
+        id="openCustomizeBtn"
+        type="button"
+        class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paperCard/90 backdrop-blur-md border border-goldEmbroidery/45 text-maroonInk text-xs font-semibold shadow-sm hover:bg-paperWarm transition cursor-pointer"
+        title="Customize Wedding Card"
+      >
+        <svg class="w-3.5 h-3.5 text-goldEmbroidery" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+        <span id="editBtnLabel">এডিট করুন</span>
+      </button>
+
+      <!-- Right: Music Toggle + Language Pill (অ | EN) matching reference -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <!-- Ambient Shehnai/Chime Synth Toggle (Web Audio API - zero external files) -->
+        <button
+          id="musicToggleBtn"
+          type="button"
+          aria-label="Toggle wedding background melody"
+          class="w-8 h-8 rounded-full bg-paperCard/90 backdrop-blur-md border border-goldEmbroidery/45 text-sepiaText flex items-center justify-center shadow-sm hover:bg-paperWarm transition cursor-pointer"
+          title="Background Music"
+        >
+          <svg id="musicIconOff" class="w-4 h-4 text-sepiaMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <svg id="musicIconOn" class="w-4 h-4 text-maroonInk hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+        </button>
+
+        <!-- Language Switcher Pill matching Screenshot 1 (অ / EN) -->
+        <div
+          id="langPillContainer"
+          class="inline-flex items-center p-0.5 rounded-full bg-paperCard/95 backdrop-blur-md border border-goldEmbroidery/45 shadow-sm"
+          role="group"
+          aria-label="Language Selector"
+        >
+          <button
+            id="langBnBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-full text-xs font-bold bg-maroonInk text-paperCard transition cursor-pointer"
+          >
+            অ
+          </button>
+          <button
+            id="langEnBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold text-sepiaMuted hover:text-maroonInk transition cursor-pointer"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MOBILE-FIRST STORYBOOK CONTAINER (Max width 480px centered)      -->
+  <!-- ===================================================================== -->
+  <main class="max-w-[480px] mx-auto px-4 pb-24">
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: ENVELOPE & WAX SEAL ("একটা দাওয়াত আছে")                   -->
+    <!-- =================================================================== -->
+    <section id="envelopeScrollSection" class="relative h-[185vh]">
+      <div class="sticky top-0 min-h-screen flex flex-col items-center justify-center pt-12 pb-6">
+
+        <!-- Top Calligraphic Title: একটা দাওয়াত আছে -->
+        <h1
+          id="heroEnvelopeHeading"
+          class="font-bnCalligraphy text-2xl sm:text-[28px] text-sepiaText text-center mb-3 tracking-wide"
+        >
+          একটা দাওয়াত আছে
+        </h1>
+
+        <!-- Cute Couple Peeking Over the Envelope Top Edge (Custom Storybook SVG) -->
+        <div
+          id="peekingCoupleContainer"
+          data-scene="peek"
+          role="button"
+          tabindex="0"
+          title="Tap the couple!"
+          class="interactive-scene relative z-20 -mb-5 w-[265px] sm:w-[290px] select-none transition-transform duration-300"
+        >
+          <svg viewBox="0 0 320 145" class="w-full h-auto overflow-visible" aria-label="Cute bride and groom peeking over the invitation envelope">
+            <defs>
+              <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F8D2B8" />
+                <stop offset="100%" stop-color="#EBB796" />
+              </linearGradient>
+              <linearGradient id="redSareeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9E1F24" />
+                <stop offset="100%" stop-color="#6B1217" />
+              </linearGradient>
+              <linearGradient id="creamPanjabiGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFDF8" />
+                <stop offset="100%" stop-color="#EFE4D2" />
+              </linearGradient>
+            </defs>
+
+            <!-- BRIDE (Left, peeking with playful finger on lips & jasmine flowers in hair) -->
+            <g transform="translate(22, 16)">
+              <g class="anim-peek-bride">
+              <!-- Red bridal veil / anchal -->
+              <path d="M35 28 C12 42, 8 85, 6 122 L96 122 C95 85, 88 45, 68 28 Z" fill="url(#redSareeGrad)" stroke="#3D2824" stroke-width="2.2" />
+              <!-- Gold border on veil -->
+              <path d="M35 30 C16 44, 13 85, 11 120" fill="none" stroke="#E2B866" stroke-width="2.5" stroke-dasharray="4 3" />
+              <path d="M68 30 C84 44, 89 85, 91 120" fill="none" stroke="#E2B866" stroke-width="2.5" stroke-dasharray="4 3" />
+
+              <!-- Jasmine Gajra (White flowers on left side of hair) -->
+              <g fill="#FFFDF9" stroke="#3D2824" stroke-width="1.3">
+                <circle cx="23" cy="64" r="5" />
+                <circle cx="19" cy="73" r="5.5" />
+                <circle cx="22" cy="82" r="5" />
+                <circle cx="28" cy="70" r="4.5" />
+              </g>
+
+              <!-- Hair -->
+              <path d="M26 52 C26 24, 76 24, 76 54 C76 68, 70 76, 51 76 C32 76, 26 68, 26 52 Z" fill="#2E1B18" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Face -->
+              <path d="M31 48 C31 32, 71 32, 71 48 C71 67, 62 77, 51 77 C40 77, 31 67, 31 48 Z" fill="url(#skinTone)" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Hair Parting & Maang Tikka (Gold forehead ornament) -->
+              <path d="M51 31 L51 41" stroke="#D6AE66" stroke-width="2" />
+              <circle cx="51" cy="42" r="3.2" fill="#E5B95C" stroke="#3D2824" stroke-width="1.2" />
+              <circle cx="51" cy="36" r="1.5" fill="#9E1F24" />
+
+              <!-- Cute Eyes looking right toward groom -->
+              <g class="anim-blink">
+                <circle cx="44" cy="54" r="2.6" fill="#2E1B18" />
+                <circle cx="44.8" cy="53.2" r="0.9" fill="#FFFFFF" />
+                <circle cx="60" cy="54" r="2.6" fill="#2E1B18" />
+                <circle cx="60.8" cy="53.2" r="0.9" fill="#FFFFFF" />
+              </g>
+
+              <!-- Eyebrows -->
+              <path d="M40 48 Q44 46 47 48" fill="none" stroke="#2E1B18" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M57 48 Q60 46 64 48" fill="none" stroke="#2E1B18" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Rosy Cheeks & Nose -->
+              <ellipse cx="38" cy="60" rx="4" ry="2.3" fill="#E38A7B" opacity="0.55" />
+              <ellipse cx="64" cy="60" rx="4" ry="2.3" fill="#E38A7B" opacity="0.55" />
+              <path d="M52 56 Q54 59 51 60" fill="none" stroke="#3D2824" stroke-width="1.4" stroke-linecap="round" />
+
+              <!-- Gold Jhumka Earring -->
+              <circle cx="29" cy="63" r="2.5" fill="#E5B95C" stroke="#3D2824" stroke-width="1.2" />
+              <path d="M25 69 L33 69 L31 64 L27 64 Z" fill="#E5B95C" stroke="#3D2824" stroke-width="1.2" />
+
+              <!-- Shoulders in Red & Gold Saree Blouse -->
+              <path d="M22 122 C24 94, 36 82, 51 82 C66 82, 78 94, 80 122 Z" fill="url(#redSareeGrad)" stroke="#3D2824" stroke-width="2" />
+              <!-- Gold Necklace -->
+              <path d="M40 83 Q51 94 62 83" fill="none" stroke="#E5B95C" stroke-width="2.5" />
+
+              <!-- Playful Hand with Index Finger on Lips ("Shhh!") -->
+              <path d="M47 85 L49 65 C49 62, 53 62, 53 65 L54 85" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.8" stroke-linecap="round" />
+              <ellipse cx="51" cy="74" rx="5.5" ry="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.6" />
+              <!-- Gold Bangles -->
+              <line x1="46" y1="82" x2="55" y2="82" stroke="#E5B95C" stroke-width="2.5" />
+
+              <!-- Left hand resting on envelope top edge -->
+              <ellipse cx="26" cy="121" rx="7" ry="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.8" />
+              </g>
+            </g>
+
+            <!-- GROOM (Right, curly hair, glasses, cream panjabi & red shawl, adjusting glasses) -->
+            <g transform="translate(152, 6)">
+              <g class="anim-peek-groom">
+              <!-- Fluffy Curly Dark Brown Hair -->
+              <path
+                d="M28 56 C18 46, 20 26, 36 22 C42 12, 64 10, 74 20 C88 18, 98 32, 92 46 C96 54, 90 64, 84 64 L32 64 Z"
+                fill="#3A231D"
+                stroke="#3D2824"
+                stroke-width="2"
+              />
+              <!-- Hair curls detail -->
+              <path d="M38 25 Q46 18 55 24 M60 22 Q70 17 77 25" fill="none" stroke="#5A3930" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Face -->
+              <path d="M33 48 C33 34, 83 34, 83 48 C83 70, 72 82, 57 82 C42 82, 33 70, 33 48 Z" fill="url(#skinTone)" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Light Beard & Mustache -->
+              <path d="M36 60 C38 76, 48 82, 57 82 C66 82, 76 76, 78 60" fill="none" stroke="#5A3930" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+              <path d="M49 68 Q57 65 65 68" fill="none" stroke="#3A231D" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Happy Curved Eyes -->
+              <path d="M43 53 Q47 49 51 53" fill="none" stroke="#2E1B18" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M62 53 Q66 49 70 53" fill="none" stroke="#2E1B18" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Round Glasses -->
+              <circle cx="47" cy="54" r="9.5" fill="rgba(255,255,255,0.22)" stroke="#3D2824" stroke-width="2" />
+              <circle cx="67" cy="54" r="9.5" fill="rgba(255,255,255,0.22)" stroke="#3D2824" stroke-width="2" />
+              <line x1="56.5" y1="54" x2="57.5" y2="54" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Sweet Smile -->
+              <path d="M51 71 Q57 76 63 71" fill="none" stroke="#3D2824" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Torso: Cream Panjabi + Red Embroidered Shawl -->
+              <path d="M22 132 C25 98, 38 87, 57 87 C76 87, 92 98, 96 132 Z" fill="url(#creamPanjabiGrad)" stroke="#3D2824" stroke-width="2" />
+              <!-- Red Shawl Drapes -->
+              <path d="M36 89 L32 132 L45 132 L47 91 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.6" />
+              <path d="M76 89 L84 132 L71 132 L67 91 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.6" />
+
+              <!-- Groom's Right Hand Adjusting Glasses -->
+              <path d="M84 95 L79 62" stroke="#3D2824" stroke-width="8" stroke-linecap="round" />
+              <path d="M84 95 L79 62" stroke="url(#skinTone)" stroke-width="5" stroke-linecap="round" />
+              <circle cx="78" cy="58" r="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.6" />
+
+              <!-- Groom's Left Hand Resting on Envelope Top Edge -->
+              <ellipse cx="32" cy="131" rx="8" ry="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.8" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- THE CREAM STITCHED ENVELOPE WITH GOLD EMBROIDERY & CRIMSON WAX SEAL -->
+        <div class="envelope-perspective w-full max-w-[360px] sm:max-w-[390px] mx-auto">
+          <div
+            id="envelopeCardBody"
+            class="relative w-full aspect-[1/1.05] rounded-2xl bg-[#FDF9F2] border border-[#D9C7AE] shadow-envelope overflow-visible"
+          >
+            <!-- Inner Card Peek Layer (Reveals when flap opens) -->
+            <div
+              id="envelopeInnerReveal"
+              class="absolute inset-3 rounded-xl bg-[#FAF4E8] border border-dashed border-goldEmbroidery/60 flex flex-col items-center justify-center p-5 text-center z-10"
+            >
+              <p class="text-xs text-maroonInk font-semibold tracking-wider mb-1">বিসমিল্লাহির রাহমানির রাহিম</p>
+              <p id="innerPreviewCouple" class="font-bnCalligraphy text-3xl text-maroonInk">ইমন ও জিনিয়া</p>
+              <p id="innerPreviewDate" class="text-xs sm:text-sm text-sepiaMuted mt-1 font-medium">২৫–২৭ ডিসেম্বর ২০২৬</p>
+              <span class="mt-3 inline-block text-[11px] px-3 py-1 rounded-full bg-maroonInk/10 text-maroonInk font-semibold">
+                নিচে স্ক্রল করে পুরো কার্ড পড়ুন ↓
+              </span>
+            </div>
+
+            <!-- Envelope Front Pocket & Bottom Floral Embroidery -->
+            <div class="absolute inset-0 rounded-2xl bg-[#FDF9F2] z-20 overflow-hidden pointer-events-none">
+              <!-- Outer Stitched Dashed Border -->
+              <div class="absolute inset-2 rounded-xl border-[1.5px] border-dashed border-[#6B161B]/55"></div>
+
+              <!-- Gold Floral Corner Embroidery (Bottom Left & Bottom Right) -->
+              <svg viewBox="0 0 360 360" class="w-full h-full">
+                <!-- Bottom Left Gold Floral Vine -->
+                <g transform="translate(18, 255)" stroke="#9C7138" fill="none" stroke-width="1.3">
+                  <path d="M5 82 Q25 65 55 78 M12 82 Q8 48 24 22" stroke-linecap="round" />
+                  <!-- Flower 1 -->
+                  <g transform="translate(24, 58)">
+                    <circle cx="0" cy="0" r="3" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="-8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                    <ellipse cx="8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                  </g>
+                  <!-- Gold Leaves -->
+                  <ellipse cx="14" cy="36" rx="3" ry="6" transform="rotate(-30 14 36)" fill="#D6AE66" />
+                  <ellipse cx="44" cy="72" rx="6" ry="3" transform="rotate(15 44 72)" fill="#D6AE66" />
+                  <ellipse cx="64" cy="80" rx="5" ry="2.5" fill="#D6AE66" />
+                </g>
+
+                <!-- Bottom Right Gold Floral Vine (Mirrored) -->
+                <g transform="translate(342, 255) scale(-1, 1)" stroke="#9C7138" fill="none" stroke-width="1.3">
+                  <path d="M5 82 Q25 65 55 78 M12 82 Q8 48 24 22" stroke-linecap="round" />
+                  <g transform="translate(24, 58)">
+                    <circle cx="0" cy="0" r="3" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="-8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                    <ellipse cx="8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="14" cy="36" rx="3" ry="6" transform="rotate(-30 14 36)" fill="#D6AE66" />
+                  <ellipse cx="44" cy="72" rx="6" ry="3" transform="rotate(15 44 72)" fill="#D6AE66" />
+                  <ellipse cx="64" cy="80" rx="5" ry="2.5" fill="#D6AE66" />
+                </g>
+
+                <!-- Bottom Center Small Flower -->
+                <g transform="translate(180, 326)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M-24 4 Q-12 -2 0 2 Q12 -2 24 4" />
+                  <circle cx="0" cy="0" r="2.5" fill="#D6AE66" />
+                  <ellipse cx="0" cy="-6" rx="2.8" ry="4.5" fill="#FDF9F2" />
+                  <ellipse cx="0" cy="6" rx="2.8" ry="4.5" fill="#FDF9F2" />
+                  <ellipse cx="-6" cy="0" rx="4.5" ry="2.8" fill="#FDF9F2" />
+                  <ellipse cx="6" cy="0" rx="4.5" ry="2.8" fill="#FDF9F2" />
+                </g>
+              </svg>
+
+              <!-- Prompt Text Below Seal: সিলটা ছুঁয়ে খুলুন -->
+              <div class="absolute bottom-14 inset-x-0 text-center">
+                <p id="sealPromptLabel" class="font-bnSerif text-base sm:text-lg font-semibold text-sepiaText tracking-wide">
+                  সিলটা ছুঁয়ে খুলুন
+                </p>
+              </div>
+            </div>
+
+            <!-- Envelope Top Triangular Flap (Hinges open on scroll or tap!) -->
+            <div
+              id="envelopeTopFlap"
+              class="envelope-flap-hinge absolute inset-x-0 top-0 h-[62%] z-30 pointer-events-none"
+            >
+              <svg viewBox="0 0 360 225" class="w-full h-full drop-shadow-[0_6px_10px_rgba(61,40,36,0.14)]" preserveAspectRatio="none">
+                <!-- Flap Cream Fill -->
+                <path
+                  d="M2 14 Q2 2 14 2 L346 2 Q358 2 358 14 L358 55 L192 195 Q180 205 168 195 L2 55 Z"
+                  fill="#FDF9F2"
+                  stroke="#D5C2A7"
+                  stroke-width="1.5"
+                />
+                <!-- Stitched Dashed Border Following Flap Contour -->
+                <path
+                  d="M10 14 Q10 9 15 9 L345 9 Q350 9 350 14 L350 51 L189 186 Q180 194 171 186 L10 51 Z"
+                  fill="none"
+                  stroke="#6B161B"
+                  stroke-width="1.5"
+                  stroke-dasharray="5 4"
+                  opacity="0.7"
+                />
+
+                <!-- Top Left Gold Floral Corner on Flap -->
+                <g transform="translate(22, 18)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M2 6 Q26 4 46 14 M6 6 Q4 28 14 48" />
+                  <g transform="translate(20, 20)">
+                    <circle cx="0" cy="0" r="2.8" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="-7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                    <ellipse cx="7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="36" cy="11" rx="5" ry="2.5" fill="#D6AE66" />
+                  <ellipse cx="11" cy="36" rx="2.5" ry="5" fill="#D6AE66" />
+                </g>
+
+                <!-- Top Right Gold Floral Corner on Flap -->
+                <g transform="translate(338, 18) scale(-1, 1)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M2 6 Q26 4 46 14 M6 6 Q4 28 14 48" />
+                  <g transform="translate(20, 20)">
+                    <circle cx="0" cy="0" r="2.8" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="-7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                    <ellipse cx="7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="36" cy="11" rx="5" ry="2.5" fill="#D6AE66" />
+                  <ellipse cx="11" cy="36" rx="2.5" ry="5" fill="#D6AE66" />
+                </g>
+
+                <!-- Small Gold Flower Motif Just Above the Wax Seal Tip -->
+                <g transform="translate(180, 144)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M-32 4 Q-16 -4 0 2 Q16 -4 32 4" />
+                  <circle cx="0" cy="0" r="2.6" fill="#D6AE66" />
+                  <ellipse cx="0" cy="-6.5" rx="3" ry="5" fill="#FDF9F2" />
+                  <ellipse cx="0" cy="6.5" rx="3" ry="5" fill="#FDF9F2" />
+                  <ellipse cx="-6.5" cy="0" rx="5" ry="3" fill="#FDF9F2" />
+                  <ellipse cx="6.5" cy="0" rx="5" ry="3" fill="#FDF9F2" />
+                  <ellipse cx="-18" cy="-1" rx="4.5" ry="2.2" transform="rotate(-15 -18 -1)" fill="#D6AE66" />
+                  <ellipse cx="18" cy="-1" rx="4.5" ry="2.2" transform="rotate(15 18 -1)" fill="#D6AE66" />
+                </g>
+              </svg>
+
+              <!-- Couple Calligraphic Names Centered on the Flap: ইমন ও জিনিয়া -->
+              <div class="absolute inset-x-0 top-[34%] text-center px-6">
+                <h2
+                  id="envelopeCoupleNames"
+                  class="font-bnCalligraphy text-3xl sm:text-[34px] text-maroonInk drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]"
+                >
+                  ইমন ও জিনিয়া
+                </h2>
+              </div>
+            </div>
+
+            <!-- Horizontal Crimson Twine Strings Tied Across Envelope -->
+            <div
+              id="crimsonTwineLayer"
+              class="absolute inset-x-0 top-[54%] -translate-y-1/2 h-8 z-35 pointer-events-none transition-opacity duration-300"
+            >
+              <svg viewBox="0 0 360 32" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                <!-- Left Crimson Twine Strands -->
+                <path d="M-4 13 Q90 16 155 16" stroke="#7A1513" stroke-width="2.2" fill="none" />
+                <path d="M-4 18 Q90 20 155 17" stroke="#9B1F1C" stroke-width="1.6" fill="none" />
+                <!-- Right Crimson Twine Strands -->
+                <path d="M205 16 Q270 15 364 12" stroke="#7A1513" stroke-width="2.2" fill="none" />
+                <path d="M205 17 Q270 19 364 17" stroke="#9B1F1C" stroke-width="1.6" fill="none" />
+              </svg>
+            </div>
+
+            <!-- 3D Glossy Crimson Wax Seal with Gold 6-Petal Flower Stamp -->
+            <div
+              id="waxSealAnchor"
+              class="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-40"
+            >
+              <button
+                id="waxSealButton"
+                type="button"
+                class="crimson-wax-seal"
+                aria-label="সিলটা ছুঁয়ে খুলুন - Open Wedding Invitation"
+              >
+                <div class="crimson-wax-seal-inner">
+                  <!-- Gold 6-Petal Flower Stamp matching Screenshot 1 -->
+                  <svg viewBox="0 0 48 48" class="w-9 h-9 text-[#E5BE75]">
+                    <g fill="none" stroke="currentColor" stroke-width="1.7">
+                      <ellipse cx="24" cy="13" rx="3.5" ry="6.5" />
+                      <ellipse cx="24" cy="35" rx="3.5" ry="6.5" />
+                      <ellipse cx="14.5" cy="18.5" rx="3.5" ry="6.5" transform="rotate(-60 14.5 18.5)" />
+                      <ellipse cx="33.5" cy="29.5" rx="3.5" ry="6.5" transform="rotate(-60 33.5 29.5)" />
+                      <ellipse cx="33.5" cy="18.5" rx="3.5" ry="6.5" transform="rotate(60 33.5 18.5)" />
+                      <ellipse cx="14.5" cy="29.5" rx="3.5" ry="6.5" transform="rotate(60 14.5 29.5)" />
+                    </g>
+                    <circle cx="24" cy="24" r="3.2" fill="currentColor" />
+                  </svg>
+                </div>
+
+                <!-- Crack line SVG shown briefly as seal breaks -->
+                <svg id="waxCrackLines" viewBox="0 0 80 80" class="absolute inset-0 w-full h-full opacity-0 pointer-events-none transition-opacity duration-200">
+                  <path d="M40 5 L36 26 L46 40 L34 55 L42 75" stroke="#2D0404" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Subtle Scroll Hint at bottom of Screen 1 -->
+        <p id="scrollDownCue" class="mt-4 text-xs text-sepiaMuted flex items-center gap-1.5 animate-pulse">
+          <span>নিচে স্ক্রল করুন অথবা সিলে ট্যাপ করুন</span>
+          <span>↓</span>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: ANNOUNCEMENT ("আমরা বিয়ে করছি!")                          -->
+    <!-- =================================================================== -->
+    <section id="announcementSection" class="story-reveal pt-10 pb-14 text-center">
+      <!-- Illustration: Bride in red saree pulling groom along by his red shawl! -->
+      <div
+        data-scene="run"
+        role="button"
+        tabindex="0"
+        title="Tap to cheer them on!"
+        class="interactive-scene w-[290px] sm:w-[320px] mx-auto mb-5 animate-soft-bob"
+      >
+        <svg viewBox="0 0 340 200" class="w-full h-auto overflow-visible" aria-label="Bride playfully pulling groom along by his red shawl">
+          <!-- Ground soft shadow -->
+          <ellipse cx="170" cy="184" rx="125" ry="7" fill="rgba(61, 40, 36, 0.1)" />
+
+          <!-- BRIDE WALKING AHEAD (Left) -->
+          <g transform="translate(42, 22)">
+            <g class="anim-stride">
+            <!-- Flowing Red Bridal Veil / Dupatta blowing back in breeze -->
+            <path
+              class="anim-veil"
+              d="M52 24 C78 18, 108 16, 128 22 C115 36, 95 44, 68 46 Z"
+              fill="#9E1F24"
+              stroke="#3D2824"
+              stroke-width="1.8"
+            />
+            <path d="M56 26 C80 21, 105 20, 123 23" fill="none" stroke="#E2B866" stroke-width="1.8" stroke-dasharray="3 2" />
+
+            <!-- Saree Skirt (Flowing stride) -->
+            <path
+              d="M34 76 L22 148 L78 148 L66 76 Z"
+              fill="#8E191E"
+              stroke="#3D2824"
+              stroke-width="2"
+            />
+            <!-- Gold Saree Border & Pleats -->
+            <path d="M23 142 L77 142" stroke="#E2B866" stroke-width="4" />
+            <path d="M44 82 L38 147 M52 82 L50 147 M60 82 L63 147" stroke="#5E0E12" stroke-width="1.5" />
+            <!-- Saree Pallu across shoulder -->
+            <path d="M36 58 L64 88 L56 96 L32 68 Z" fill="#A62126" stroke="#E2B866" stroke-width="1.5" />
+
+            <!-- Walking Feet -->
+            <ellipse cx="28" cy="153" rx="8" ry="4" fill="#EBB796" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="70" cy="153" rx="8" ry="4" fill="#EBB796" stroke="#3D2824" stroke-width="1.6" />
+
+            <!-- Head & Hair looking back happily at groom -->
+            <circle cx="48" cy="36" r="18" fill="#2E1B18" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="51" cy="38" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <!-- Jasmine flowers -->
+            <circle cx="34" cy="40" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="33" cy="46" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <!-- Happy eyes & smile -->
+            <circle cx="56" cy="37" r="2" fill="#2E1B18" />
+            <path d="M54 44 Q58 47 61 44" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Left Hand Holding Bridal Bouquet -->
+            <path d="M34 64 L18 76" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+            <g transform="translate(14, 72)">
+              <path d="M0 6 L-5 16 L5 16 Z" fill="#D6AE66" stroke="#3D2824" stroke-width="1.3" />
+              <circle cx="-4" cy="2" r="4" fill="#B93429" />
+              <circle cx="4" cy="2" r="4" fill="#E5B95C" />
+              <circle cx="0" cy="-2" r="4.5" fill="#FFFDF9" />
+            </g>
+
+            <!-- Right Arm Extended Back Pulling Groom's Red Shawl -->
+            <path d="M64 66 L94 74" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+            <circle cx="95" cy="74" r="4" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+          </g>
+
+          <!-- STRETCHED RED SHAWL CONNECTING BRIDE'S HAND TO GROOM -->
+          <path
+            d="M137 96 Q175 94 218 72 L226 82 Q180 104 137 98 Z"
+            fill="#9E1F24"
+            stroke="#3D2824"
+            stroke-width="1.8"
+          />
+          <path d="M142 97 Q180 98 221 76" fill="none" stroke="#E2B866" stroke-width="1.4" stroke-dasharray="3 2" />
+
+          <!-- GROOM BEING PULLED PLAYFULLY (Right) -->
+          <g transform="translate(196, 16)">
+            <g class="anim-stride-delay">
+            <!-- Cream Churidar Trousers (Running/stumbling stride) -->
+            <path d="M36 96 L14 148 L25 151 L48 102 Z" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M54 96 L78 144 L67 148 L45 102 Z" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <!-- Brown Mojari Shoes -->
+            <ellipse cx="14" cy="152" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="76" cy="148" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+
+            <!-- Cream Panjabi Tunic -->
+            <path d="M28 56 L66 56 L74 106 L22 106 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+            <!-- Red Shawl around neck -->
+            <path d="M32 56 L58 56 L42 74 L26 66 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.6" />
+
+            <!-- Arms thrown out in playful surprise -->
+            <path d="M28 64 L8 52" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" />
+            <path d="M28 64 L8 52" stroke="#3D2824" stroke-width="1.8" fill="none" />
+            <circle cx="6" cy="51" r="4" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+
+            <path d="M66 64 L88 56" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" />
+            <path d="M66 64 L88 56" stroke="#3D2824" stroke-width="1.8" fill="none" />
+            <circle cx="90" cy="55" r="4" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+
+            <!-- Head, Curly Hair, Glasses & Laughing Expression -->
+            <path d="M28 34 C24 16, 62 12, 66 32 C68 42, 60 48, 46 48 C34 48, 28 42, 28 34 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="46" cy="38" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <!-- Glasses -->
+            <circle cx="40" cy="37" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="52" cy="37" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <line x1="45.5" y1="37" x2="46.5" y2="37" stroke="#3D2824" stroke-width="1.6" />
+            <!-- Big happy laugh -->
+            <path d="M41 45 Q46 51 51 45 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.2" />
+            <!-- Surprise lines above head -->
+            <line x1="30" y1="12" x2="26" y2="6" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="42" y1="9" x2="42" y2="3" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Calligraphic Heading: আমরা বিয়ে করছি! -->
+      <h2
+        id="weAreGettingMarriedHeading"
+        class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk leading-tight"
+      >
+        আমরা বিয়ে করছি!
+      </h2>
+
+      <!-- Couple Names: ইমন ও জিনিয়া -->
+      <p
+        id="announceCoupleNames"
+        class="font-bnSerif text-xl sm:text-2xl font-bold text-sepiaText mt-1.5"
+      >
+        ইমন ও জিনিয়া
+      </p>
+
+      <!-- Wedding / Boubhat Date: ২৫–২৭ ডিসেম্বর ২০২৬ -->
+      <p
+        id="announceDateCity"
+        class="font-bnSerif text-base sm:text-lg font-semibold text-sepiaText mt-1"
+      >
+        ২৭ ডিসেম্বর ২০২৬
+      </p>
+
+      <!-- Bangla Calendar Date: ১০–১২ পৌষ ১৪৩৩ বঙ্গাব্দ -->
+      <p
+        id="announceBanglaDate"
+        class="text-xs sm:text-sm text-sepiaMuted mt-0.5"
+      >
+        ১০–১২ পৌষ ১৪৩৩ বঙ্গাব্দ
+      </p>
+    </section>
+
+    <!-- Looping Maroon Thread Divider -->
+    <div class="w-full py-2 overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 420 55" class="w-full h-11 overflow-visible">
+        <path
+          d="M-10 38 C95 36, 175 18, 205 6 C220 0, 232 10, 212 24 C192 38, 178 24, 195 10 C215 -4, 310 34, 430 32"
+          fill="none"
+          stroke="#7C1B21"
+          stroke-width="1.5"
+        />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: FAMILY INVITATION CARD ("দুই পরিবারের পক্ষ থেকে")           -->
+    <!-- =================================================================== -->
+    <section id="familyCardSection" class="story-reveal pt-4 pb-12">
+
+      <!-- Couple Sitting Together Side-by-Side on Top Edge of the Invitation Card -->
+      <div
+        data-scene="sitting"
+        role="button"
+        tabindex="0"
+        title="Tap to send blessings!"
+        class="interactive-scene relative z-20 -mb-11 w-[220px] sm:w-[240px] mx-auto select-none"
+      >
+        <svg viewBox="0 0 240 165" class="w-full h-auto overflow-visible" aria-label="Bride and groom sitting together on the edge of the invitation card">
+          <!-- BRIDE SITTING ON LEFT -->
+          <g transform="translate(24, 12)">
+            <!-- Bridal Veil & Saree -->
+            <path d="M24 22 C8 38, 6 78, 12 108 L68 108 L64 46 Z" fill="#8E191E" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M24 24 C11 39, 9 78, 15 106" fill="none" stroke="#E2B866" stroke-width="2" stroke-dasharray="3 2" />
+
+            <!-- Dangling Legs & Feet -->
+            <g class="anim-leg-left">
+              <path d="M36 108 L38 142" stroke="#EBB796" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="37" cy="144" rx="6" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+            <g class="anim-leg-right">
+              <path d="M48 108 L50 142" stroke="#EBB796" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="51" cy="144" rx="6" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+
+            <!-- Jasmine flowers -->
+            <circle cx="19" cy="40" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="18" cy="46" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+
+            <!-- Face tilted warmly toward groom -->
+            <circle cx="38" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M33 35 Q36 32 39 35" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M43 35 Q46 32 49 35" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M37 42 Q41 45 45 42" fill="none" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Hands holding small bouquet on lap -->
+            <g transform="translate(38, 76)">
+              <circle cx="-4" cy="-3" r="4" fill="#B93429" />
+              <circle cx="4" cy="-3" r="4" fill="#E5B95C" />
+              <circle cx="0" cy="-6" r="4.5" fill="#FFFDF9" />
+            </g>
+          </g>
+
+          <!-- GROOM SITTING ON RIGHT -->
+          <g transform="translate(96, 8)">
+            <!-- Hair -->
+            <path d="M22 36 C16 20, 48 12, 60 26 C66 34, 60 44, 44 44 C30 44, 22 40, 22 36 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <!-- Face -->
+            <circle cx="40" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <!-- Glasses -->
+            <circle cx="34" cy="36" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="46" cy="36" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <line x1="39" y1="36" x2="41" y2="36" stroke="#3D2824" stroke-width="1.6" />
+            <path d="M36 43 Q40 46 44 43" fill="none" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Cream Panjabi & Red Shawl -->
+            <path d="M22 52 L58 52 L64 108 L18 108 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M26 52 L24 98 L33 98 L34 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.3" />
+            <path d="M52 52 L56 98 L47 98 L45 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.3" />
+
+            <!-- Crossed Dangling Legs & Brown Shoes -->
+            <g class="anim-leg-right">
+              <path d="M34 108 L44 142" stroke="#F5ECD9" stroke-width="7.5" stroke-linecap="round" />
+              <ellipse cx="46" cy="145" rx="7.5" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+            <g class="anim-leg-left">
+              <path d="M46 108 L34 142" stroke="#F5ECD9" stroke-width="7.5" stroke-linecap="round" />
+              <ellipse cx="33" cy="145" rx="7.5" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Stitched Cream Invitation Card Body -->
+      <article class="stitched-paper rounded-2xl px-6 pt-14 pb-10 text-center">
+        <p id="bismillahText" class="text-xs sm:text-sm text-sepiaMuted font-medium mb-1">
+          বিসমিল্লাহির রাহমানির রাহিম
+        </p>
+
+        <h3 id="bothFamiliesHeading" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk mb-5">
+          দুই পরিবারের পক্ষ থেকে
+        </h3>
+
+        <!-- Groom Parents & Full Groom Name -->
+        <div class="space-y-1">
+          <p id="groomParentsDisplay" class="text-xs sm:text-sm text-sepiaText leading-relaxed">
+            পিতা: ডাঃ মোঃ মোনাজুল হক ও মাতা: মোছাঃ শাহানা জামান
+          </p>
+          <p id="groomNameCardDisplay" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk pt-0.5">
+            মোঃ মনজুরুল হক (ইমন)
+          </p>
+        </div>
+
+        <!-- Gold Floral Divider -->
+        <div class="my-4 flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 180 34" class="w-40 h-8">
+            <g stroke="#9C7138" fill="none" stroke-width="1.3">
+              <path d="M18 20 Q55 12 90 17 Q125 12 162 20" />
+              <circle cx="90" cy="16" r="3" fill="#D6AE66" />
+              <ellipse cx="90" cy="8" rx="3.2" ry="6" fill="#FDF9F2" />
+              <ellipse cx="90" cy="24" rx="3.2" ry="6" fill="#FDF9F2" />
+              <ellipse cx="82" cy="16" rx="6" ry="3.2" fill="#FDF9F2" />
+              <ellipse cx="98" cy="16" rx="6" ry="3.2" fill="#FDF9F2" />
+              <ellipse cx="64" cy="15" rx="6" ry="2.8" transform="rotate(-15 64 15)" fill="#D6AE66" />
+              <ellipse cx="116" cy="15" rx="6" ry="2.8" transform="rotate(15 116 15)" fill="#D6AE66" />
+              <ellipse cx="42" cy="17" rx="5" ry="2.4" transform="rotate(-8 42 17)" fill="#D6AE66" />
+              <ellipse cx="138" cy="17" rx="5" ry="2.4" transform="rotate(8 138 17)" fill="#D6AE66" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bride Parents & Full Bride Name -->
+        <div class="space-y-1">
+          <p id="brideParentsDisplay" class="text-xs sm:text-sm text-sepiaText leading-relaxed">
+            পিতা: মোঃ আমজাদ হোসেন সরকার ও মাতা: মোছাঃ শাহীনুর আক্তার
+          </p>
+          <p id="brideNameCardDisplay" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk pt-0.5">
+            আফছানুর আক্তার (জিনিয়া)
+          </p>
+        </div>
+
+        <!-- Blessing Message -->
+        <p id="cardBlessingNote" class="mt-6 text-xs sm:text-sm text-sepiaText leading-relaxed max-w-xs mx-auto">
+          ওদের নতুন জীবনের শুরুতে আপনাকে পাশে চাই। আপনার দোয়া ছাড়া আয়োজনটা পুরো হবে না।
+        </p>
+
+        <!-- Bottom Corner Gold Floral Motifs -->
+        <div class="mt-4 flex items-center justify-between px-1 opacity-85" aria-hidden="true">
+          <svg viewBox="0 0 70 45" class="w-14 h-9">
+            <g stroke="#9C7138" fill="none" stroke-width="1.2">
+              <path d="M4 38 Q22 30 48 36 M8 38 Q6 18 18 6" />
+              <circle cx="18" cy="24" r="2.5" fill="#D6AE66" />
+              <ellipse cx="18" cy="18" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="18" cy="30" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="12" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+              <ellipse cx="24" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+            </g>
+          </svg>
+          <svg viewBox="0 0 70 45" class="w-14 h-9 scale-x-[-1]">
+            <g stroke="#9C7138" fill="none" stroke-width="1.2">
+              <path d="M4 38 Q22 30 48 36 M8 38 Q6 18 18 6" />
+              <circle cx="18" cy="24" r="2.5" fill="#D6AE66" />
+              <ellipse cx="18" cy="18" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="18" cy="30" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="12" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+              <ellipse cx="24" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 4: HEARTBEAT COUNTDOWN ("আর মাত্র")                           -->
+    <!-- =================================================================== -->
+    <section id="countdownSection" class="story-reveal py-8 text-center">
+      <!-- Maroon ECG Heartbeat Line Divider -->
+      <div class="w-full mb-6" aria-hidden="true">
+        <svg viewBox="0 0 420 54" class="w-full h-11">
+          <path
+            d="M0 30 L125 30 L134 22 L144 33 L156 10 L170 46 L185 12 L196 34 L204 26 L420 26"
+            fill="none"
+            stroke="#7C1B21"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Illustration: Groom checking watch impatiently while Bride smiles with arms crossed -->
+      <div
+        data-scene="countdown"
+        role="button"
+        tabindex="0"
+        title="Tap to check the time!"
+        class="interactive-scene w-[245px] sm:w-[270px] mx-auto mb-4"
+      >
+        <svg viewBox="0 0 260 215" class="w-full h-auto overflow-visible" aria-label="Groom checking wristwatch impatiently while bride smiles">
+          <ellipse cx="130" cy="202" rx="95" ry="6" fill="rgba(61, 40, 36, 0.1)" />
+
+          <!-- GROOM ON LEFT (Checking Watch & Tapping Foot) -->
+          <g transform="translate(26, 14)">
+            <g class="anim-watch-nod">
+            <!-- Cream Churidar Legs (One foot tapping) -->
+            <rect x="32" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <rect x="52" y="122" width="12" height="50" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <ellipse cx="36" cy="179" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+            <g class="anim-foot-tap">
+              <ellipse cx="62" cy="173" rx="9" ry="4.5" transform="rotate(-14 62 173)" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+              <!-- Tap motion lines -->
+              <path d="M74 166 Q78 171 74 176" fill="none" stroke="#3D2824" stroke-width="1.4" stroke-linecap="round" />
+            </g>
+
+            <!-- Cream Panjabi & Red Shawl -->
+            <path d="M22 66 L74 66 L80 132 L18 132 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+            <path d="M28 66 L26 122 L38 122 L39 66 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.5" />
+            <path d="M58 66 L64 122 L52 122 L50 66 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.5" />
+
+            <!-- Left Arm Raised Checking Wristwatch -->
+            <path d="M72 74 L78 92 L50 86" fill="none" stroke="#3D2824" stroke-width="2" />
+            <circle cx="48" cy="86" r="4.5" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+            <rect x="53" y="83" width="5" height="7" rx="1" fill="#8C5327" />
+
+            <!-- Head Looking Down at Watch -->
+            <path d="M26 42 C20 20, 66 14, 72 36 C74 48, 64 56, 48 56 C34 56, 26 48, 26 42 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="48" cy="44" r="17" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <!-- Glasses -->
+            <circle cx="42" cy="44" r="6" fill="none" stroke="#3D2824" stroke-width="1.7" />
+            <circle cx="55" cy="44" r="6" fill="none" stroke="#3D2824" stroke-width="1.7" />
+            <line x1="48" y1="44" x2="49" y2="44" stroke="#3D2824" stroke-width="1.7" />
+            <path d="M44 53 L52 53" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- BRIDE ON RIGHT (Smiling Calmly with Arms Crossed) -->
+          <g transform="translate(136, 18)">
+            <g class="anim-peek-bride">
+            <!-- Red & Gold Bridal Saree -->
+            <path d="M22 64 L66 64 L78 172 L18 172 Z" fill="#8E191E" stroke="#3D2824" stroke-width="2" />
+            <path d="M19 165 L77 165" stroke="#E2B866" stroke-width="4" />
+            <!-- Bridal Veil -->
+            <path d="M24 22 C8 38, 8 92, 16 124 L68 110 L58 24 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M24 24 C11 40, 11 92, 18 122" fill="none" stroke="#E2B866" stroke-width="2" stroke-dasharray="3 2" />
+
+            <!-- Jasmine Gajra -->
+            <circle cx="20" cy="42" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="19" cy="48" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+
+            <!-- Face Smiling Fondly at Groom -->
+            <circle cx="42" cy="38" r="16" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M35 37 Q38 34 41 37" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M46 37 Q49 34 52 37" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M39 45 Q43 48 47 45" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Crossed Arms -->
+            <path d="M26 78 Q44 86 62 76" fill="none" stroke="#F6CEB2" stroke-width="6" stroke-linecap="round" />
+            <path d="M26 78 Q44 86 62 76" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Bare Feet -->
+            <ellipse cx="36" cy="176" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            <ellipse cx="56" cy="176" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Heading: আর মাত্র -->
+      <h2 id="countdownHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk mb-4">
+        আর মাত্র
+      </h2>
+
+      <!-- Live 4-Column Countdown Digits (Bengali or English numerals) -->
+      <div class="grid grid-cols-4 gap-3 max-w-[310px] mx-auto">
+        <div class="text-center">
+          <div id="cdDays" class="font-bnSerif text-3xl sm:text-4xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+            ৭৪
+          </div>
+          <span id="cdDaysLabel" class="block text-xs text-sepiaMuted mt-1.5">দিন</span>
+        </div>
+        <div class="text-center">
+          <div id="cdHours" class="font-bnSerif text-3xl sm:text-4xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+            ০৮
+          </div>
+          <span id="cdHoursLabel" class="block text-xs text-sepiaMuted mt-1.5">ঘণ্টা</span>
+        </div>
+        <div class="text-center">
+          <div id="cdMinutes" class="font-bnSerif text-3xl sm:text-4xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+            ২৬
+          </div>
+          <span id="cdMinutesLabel" class="block text-xs text-sepiaMuted mt-1.5">মিনিট</span>
+        </div>
+        <div class="text-center">
+          <div id="cdSeconds" class="font-bnSerif text-3xl sm:text-4xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+            ৪৫
+          </div>
+          <span id="cdSecondsLabel" class="block text-xs text-sepiaMuted mt-1.5">সেকেন্ড</span>
+        </div>
+      </div>
+
+      <!-- Playful Caption: ওর আর তর সইছে না -->
+      <p id="countdownSubtext" class="mt-4 text-xs sm:text-sm text-sepiaText font-medium">
+        ওর আর তর সইছে না
+      </p>
+    </section>
+
+    <!-- Looping Maroon Thread Divider -->
+    <div class="w-full py-2 overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 420 55" class="w-full h-11 overflow-visible">
+        <path
+          d="M-10 35 C85 38, 175 18, 208 6 C224 0, 236 12, 214 26 C192 40, 178 24, 196 10 C216 -4, 315 36, 430 30"
+          fill="none"
+          stroke="#7C1B21"
+          stroke-width="1.5"
+        />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 5: EVENT ITINERARY ("কবে, কোথায়" — ৫টি আয়োজন)                -->
+    <!-- =================================================================== -->
+    <section id="eventsItinerarySection" class="py-8">
+      <div class="text-center mb-8 story-reveal">
+        <h2 id="eventsSectionHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk">
+          কবে, কোথায়
+        </h2>
+        <p id="eventsCountSubtitle" class="text-xs sm:text-sm text-sepiaMuted mt-1">
+          আপনি ৫টা আয়োজনে আমন্ত্রিত
+        </p>
+      </div>
+
+      <!-- Dynamic Event Cards Container (Rendered with custom SVG illustrations per event) -->
+      <div id="eventsListContainer" class="space-y-14"></div>
+    </section>
+
+    <!-- Looping Maroon Thread Divider -->
+    <div class="w-full py-3 overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 420 55" class="w-full h-11 overflow-visible">
+        <path
+          d="M-10 34 C95 36, 175 18, 208 6 C224 0, 236 12, 214 26 C192 40, 178 24, 196 10 C216 -4, 315 34, 430 30"
+          fill="none"
+          stroke="#7C1B21"
+          stroke-width="1.5"
+        />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 6: PHOTO MEMORIES ("কিছু মুহূর্ত")                           -->
+    <!-- =================================================================== -->
+    <section id="memoriesSection" class="story-reveal py-8 text-center">
+      <!-- Illustration: Couple holding an ornate gold picture frame around their faces -->
+      <div
+        data-scene="frame"
+        role="button"
+        tabindex="0"
+        title="Tap to snap a photo!"
+        class="interactive-scene w-[215px] sm:w-[235px] mx-auto mb-3"
+      >
+        <svg viewBox="0 0 240 225" class="w-full h-auto overflow-visible" aria-label="Bride and groom smiling together through a golden picture frame">
+          <ellipse cx="120" cy="212" rx="85" ry="6" fill="rgba(61, 40, 36, 0.1)" />
+
+          <!-- Couple Bodies Standing Behind Frame -->
+          <!-- Bride (Left) -->
+          <g transform="translate(46, 36)">
+            <path d="M16 48 L56 48 L64 166 L10 166 Z" fill="#8E191E" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M11 158 L63 158" stroke="#E2B866" stroke-width="3.5" />
+            <circle cx="36" cy="28" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="19" cy="32" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="18" cy="38" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="32" cy="27" r="2" fill="#2E1B18" />
+            <circle cx="42" cy="27" r="2" fill="#2E1B18" />
+            <path d="M33 34 Q37 38 41 34" fill="none" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Groom (Right) -->
+          <g transform="translate(114, 30)">
+            <rect x="20" y="114" width="11" height="56" rx="4" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.6" />
+            <rect x="40" y="114" width="11" height="56" rx="4" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="24" cy="172" rx="8" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+            <ellipse cx="47" cy="172" rx="8" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+
+            <path d="M14 52 L58 52 L64 118 L10 118 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M18 52 L17 110 L27 110 L28 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+            <path d="M46 52 L51 110 L41 110 L39 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+
+            <path d="M16 28 C12 10, 54 8, 58 26 C60 36, 50 42, 36 42 C22 42, 16 36, 16 28 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="36" cy="32" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="30" cy="32" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="42" cy="32" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <path d="M31 39 Q36 44 41 39" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Ornate Gold Picture Frame Held Around Their Faces -->
+          <g transform="translate(46, 26)" class="anim-peek-bride">
+            <rect
+              x="0"
+              y="0"
+              width="148"
+              height="74"
+              rx="6"
+              fill="none"
+              stroke="#D6AE66"
+              stroke-width="9"
+            />
+            <rect
+              x="0"
+              y="0"
+              width="148"
+              height="74"
+              rx="6"
+              fill="none"
+              stroke="#6E4E1B"
+              stroke-width="1.6"
+            />
+            <rect
+              x="5"
+              y="5"
+              width="138"
+              height="64"
+              rx="3"
+              fill="none"
+              stroke="#6E4E1B"
+              stroke-width="1.2"
+            />
+            <!-- Hands Holding Left & Right Edges of Frame -->
+            <ellipse cx="-2" cy="54" rx="5.5" ry="6" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="150" cy="54" rx="5.5" ry="6" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.6" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Heading: কিছু মুহূর্ত -->
+      <h2 id="memoriesHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk mb-6">
+        কিছু মুহূর্ত
+      </h2>
+
+      <!-- 2x2 Polaroid Photo Grid -->
+      <div id="photoGalleryGrid" class="grid grid-cols-2 gap-4 px-1">
+        <!-- Populated dynamically from cardData.photos -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 7: POSTBOX RSVP & GUESTBOOK WISHES ("আপনি কি আসছেন?")         -->
+    <!-- =================================================================== -->
+    <section id="rsvpPostboxSection" class="story-reveal pt-10 pb-8">
+      <!-- Illustration: Bride dropping letter into Red Postbox while Groom peeks behind -->
+      <div
+        data-scene="postbox"
+        role="button"
+        tabindex="0"
+        title="Tap to drop a letter!"
+        class="interactive-scene w-[260px] sm:w-[285px] mx-auto mb-3"
+      >
+        <svg viewBox="0 0 280 215" class="w-full h-auto overflow-visible" aria-label="Bride dropping an RSVP envelope into a red postbox while groom peeks curiously">
+          <ellipse cx="145" cy="202" rx="115" ry="6" fill="rgba(61, 40, 36, 0.1)" />
+
+          <!-- GROOM PEEKING BEHIND BRIDE (Left) -->
+          <g transform="translate(22, 16)">
+            <rect x="26" y="118" width="12" height="58" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <rect x="44" y="118" width="12" height="58" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <ellipse cx="30" cy="178" rx="8.5" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="50" cy="178" rx="8.5" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+
+            <path d="M18 58 L64 58 L68 124 L14 124 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M24 58 L22 114 L33 114 L34 58 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+
+            <!-- Head leaning forward to watch -->
+            <path d="M24 34 C20 14, 64 12, 68 32 C70 42, 60 50, 46 50 C32 50, 24 42, 24 34 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="46" cy="38" r="16" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="42" cy="38" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="54" cy="38" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <path d="M44 46 Q49 49 54 46" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+            <!-- Hand raised near forehead peering -->
+            <path d="M62 28 L72 26" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+          </g>
+
+          <!-- BRIDE DROPPING ENVELOPE INTO POSTBOX (Center) -->
+          <g transform="translate(86, 22)">
+            <path d="M18 58 L58 58 L66 164 L14 164 Z" fill="#8E191E" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M15 157 L65 157" stroke="#E2B866" stroke-width="3.5" />
+            <path d="M20 20 C8 34, 8 86, 14 118 L56 108 L48 22 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.8" />
+
+            <circle cx="18" cy="38" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="17" cy="44" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+
+            <circle cx="38" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="44" cy="35" r="2" fill="#2E1B18" />
+            <path d="M41 42 Q45 45 48 42" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Arm reaching to postbox slot -->
+            <path d="M52 68 L88 64" stroke="#F6CEB2" stroke-width="5.5" stroke-linecap="round" />
+            <!-- White Envelope being posted -->
+            <g id="animatedLetterSvg" class="anim-letter-drop">
+              <rect x="0" y="0" width="24" height="15" rx="2" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.5" />
+              <polyline points="0,0 12,9 24,0" fill="none" stroke="#3D2824" stroke-width="1.3" />
+            </g>
+
+            <ellipse cx="32" cy="168" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            <ellipse cx="48" cy="168" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+          </g>
+
+          <!-- CLASSIC RED PILLAR POSTBOX (Right) -->
+          <g transform="translate(182, 16)">
+            <!-- Pillar Body -->
+            <rect x="10" y="34" width="54" height="134" rx="4" fill="#B93429" stroke="#3D2824" stroke-width="2" />
+            <!-- Dome Top -->
+            <path d="M6 36 C6 12, 68 12, 68 36 Z" fill="#C83E32" stroke="#3D2824" stroke-width="2" />
+            <rect x="4" y="34" width="66" height="6" rx="3" fill="#9E271E" stroke="#3D2824" stroke-width="1.6" />
+            <!-- Dark Letter Slot -->
+            <rect x="18" y="54" width="38" height="9" rx="3" fill="#2E1B18" />
+            <!-- Stone Base -->
+            <rect x="5" y="166" width="64" height="14" rx="4" fill="#6E5D55" stroke="#3D2824" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Heading: আপনি কি আসছেন? -->
+      <div class="text-center mb-5">
+        <h2 id="rsvpMainHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk">
+          আপনি কি আসছেন?
+        </h2>
+        <p id="rsvpSubHeading" class="text-xs sm:text-sm text-sepiaMuted mt-1">
+          চিঠিটা বাক্সে ফেলে দিন, আমরা পেয়ে যাব
+        </p>
+      </div>
+
+      <!-- Stitched Cream RSVP Letter Form Card matching Screenshot 10 -->
+      <form id="rsvpLetterForm" class="stitched-paper rounded-2xl p-6 sm:p-7 space-y-5">
+        <!-- Input: আপনার নাম -->
+        <div>
+          <label for="rsvpNameField" id="rsvpNameLabel" class="block text-xs sm:text-sm font-medium text-sepiaText mb-1">
+            আপনার নাম
+          </label>
+          <input
+            id="rsvpNameField"
+            type="text"
+            required
+            placeholder="যেমন: ফারহানা আপু"
+            class="w-full bg-transparent border-b border-sepiaText/35 py-2 text-sm text-sepiaText placeholder:text-sepiaMuted/55 focus:outline-none focus:border-maroonInk transition"
+          />
+        </div>
+
+        <!-- Two Attendance Toggle Buttons: হ্যাঁ, আসছি | পারছি না -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            type="button"
+            id="attendYesBtn"
+            data-attending="yes"
+            class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-maroonInk text-paperCard border-maroonInk shadow-sm"
+          >
+            হ্যাঁ, আসছি
+          </button>
+          <button
+            type="button"
+            id="attendNoBtn"
+            data-attending="no"
+            class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-transparent text-sepiaText border-sepiaText/30 hover:border-maroonInk"
+          >
+            পারছি না
+          </button>
+        </div>
+
+        <!-- Textarea: দুজনের জন্য কিছু লিখবেন? (না লিখলেও চলবে) -->
+        <div>
+          <label for="rsvpWishField" id="rsvpWishLabel" class="block text-xs sm:text-sm font-medium text-sepiaText mb-1">
+            দুজনের জন্য কিছু লিখবেন? (না লিখলেও চলবে)
+          </label>
+          <textarea
+            id="rsvpWishField"
+            rows="2"
+            placeholder="নবদম্পতির জন্য আপনার ভালোবাসা ও দোয়া লিখুন..."
+            class="w-full bg-transparent border-b border-sepiaText/35 py-2 text-sm text-sepiaText placeholder:text-sepiaMuted/55 focus:outline-none focus:border-maroonInk transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Full-Width Deep Maroon Submit Button: চিঠি পাঠান -->
+        <button
+          type="submit"
+          id="submitLetterBtn"
+          class="w-full py-3 rounded-lg bg-maroonInk hover:bg-maroonDeep text-paperCard font-bnSerif font-semibold text-sm sm:text-base shadow-md transition active:scale-[0.99] cursor-pointer"
+        >
+          চিঠি পাঠান
+        </button>
+      </form>
+
+      <!-- Guestbook Wishes Section: সবার শুভেচ্ছা -->
+      <div class="mt-12 text-center">
+        <h3 id="wishesWallHeading" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk mb-4">
+          সবার শুভেচ্ছা
+        </h3>
+
+        <div id="wishesListContainer" class="space-y-4 max-w-sm mx-auto">
+          <!-- Wishes dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Footer Share & Free Hosting Quick Action Bar -->
+      <footer class="mt-14 pt-6 border-t border-goldEmbroidery/30 text-center space-y-3">
+        <p id="footerCreditNote" class="text-xs text-sepiaMuted">
+          ভালোবাসায় তৈরি অনলাইন বিয়ের আমন্ত্রণপত্র
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            id="copyInviteLinkBtn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-maroonInk text-paperCard text-xs font-semibold shadow-sm hover:bg-maroonDeep transition cursor-pointer"
+          >
+            🔗 <span id="copyLinkBtnText">শেয়ার লিঙ্ক কপি করুন</span>
+          </button>
+          <button
+            id="footerCustomizeBtn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-paperCard border border-goldEmbroidery/50 text-maroonInk text-xs font-semibold hover:bg-paperWarm transition cursor-pointer"
+          >
+            ✏️ <span id="footerEditBtnText">নিজের নামে এডিট করুন</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX MODAL FOR VIEWING GALLERY PHOTOS FULL-SCREEN                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="photoLightbox"
+    class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-md w-full bg-white p-3 pb-6 rounded-lg shadow-2xl">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-maroonInk text-white font-bold text-sm flex items-center justify-center shadow cursor-pointer"
+        aria-label="Close image preview"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="Couple memory" class="w-full h-auto max-h-[72vh] object-cover rounded" />
+      <p id="lightboxCaption" class="text-center font-bnSerif text-sm text-sepiaText mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMIZATION DRAWER MODAL (Edit Names, Dates, 5 Events, Photos)      -->
+  <!-- ===================================================================== -->
+  <div
+    id="customizeModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="customizeModalTitle"
+  >
+    <div class="bg-paperBg border border-goldEmbroidery/60 rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
+
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-maroonInk text-paperCard flex items-center justify-between">
+        <div>
+          <h2 id="customizeModalTitle" class="font-bnCalligraphy text-2xl text-goldWarm">
+            নিজের বিয়ের কার্ড সাজান
+          </h2>
+          <p class="text-[11px] text-paperCard/80">
+            তথ্য পরিবর্তন করে সেভ করলেই শেয়ারযোগ্য লিঙ্ক ও ফ্রি হোস্টিং ফাইল তৈরি হয়ে যাবে
+          </p>
+        </div>
+        <button
+          id="closeCustomizeBtn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="cardEditorForm" class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+
+        <!-- Section A: Couple & Family Info -->
+        <div class="space-y-3 bg-paperCard p-4 rounded-xl border border-goldEmbroidery/35">
+          <h3 class="font-bnSerif font-bold text-maroonInk text-sm border-b border-goldEmbroidery/25 pb-1.5">
+            ১. বর-কনে ও পরিবারের তথ্য
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">বরের ডাকনাম (খামে)</label>
+              <input name="groomShortBn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">কনের ডাকনাম (খামে)</label>
+              <input name="brideShortBn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">বরের পুরো নাম (বাংলা)</label>
+              <input name="groomFullBn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">কনের পুরো নাম (বাংলা)</label>
+              <input name="brideFullBn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Groom Short (EN)</label>
+              <input name="groomShortEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Bride Short (EN)</label>
+              <input name="brideShortEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Groom Full Name (EN)</label>
+              <input name="groomFullEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Bride Full Name (EN)</label>
+              <input name="brideFullEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" required />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">বরের পিতা-মাতার পরিচয় (বাংলা)</label>
+            <input name="groomParents" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">কনের পিতা-মাতার পরিচয় (বাংলা)</label>
+            <input name="brideParents" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Groom Parents (English)</label>
+            <input name="groomParentsEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Bride Parents (English)</label>
+            <input name="brideParentsEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">মূল তারিখ (বাংলা)</label>
+              <input name="dateCityBn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Main Date (English)</label>
+              <input name="dateCityEn" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">বাংলা সন ও তারিখ</label>
+              <input name="banglaDate" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">সব অনুষ্ঠানের কমন ম্যাপ লিঙ্ক</label>
+              <input name="globalMapUrl" type="url" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" placeholder="https://maps.app.goo.gl/..." />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">লাইভ কাউন্টডাউন তারিখ ও সময় (Target Date)</label>
+            <input name="countdownTarget" type="datetime-local" class="w-full px-3 py-2 rounded-lg bg-white border border-goldEmbroidery/40" />
+          </div>
+        </div>
+
+        <!-- Section B: 5 Events Editor -->
+        <div class="space-y-3 bg-paperCard p-4 rounded-xl border border-goldEmbroidery/35">
+          <h3 class="font-bnSerif font-bold text-maroonInk text-sm border-b border-goldEmbroidery/25 pb-1.5">
+            ২. ৫টি অনুষ্ঠানের সময়সূচি (যেকোনোটি অন/অফ বা এডিট করুন)
+          </h3>
+          <div id="editorEventsFields" class="space-y-4"></div>
+        </div>
+
+        <!-- Section C: 4 Memory Photos -->
+        <div class="space-y-3 bg-paperCard p-4 rounded-xl border border-goldEmbroidery/35">
+          <h3 class="font-bnSerif font-bold text-maroonInk text-sm border-b border-goldEmbroidery/25 pb-1.5">
+            ৩. কিছু মুহূর্ত — ৪টি ছবি পরিবর্তন করুন
+          </h3>
+          <p class="text-[11px] text-sepiaMuted">
+            আপনার গ্যালারি থেকে ছবি সিলেক্ট করুন অথবা ছবির লিঙ্ক পেস্ট করুন:
+          </p>
+          <div id="editorPhotosFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Save & Download Action Buttons -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button
+            id="resetAllDefaultsBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-lg bg-paperWarm text-sepiaText font-semibold border border-goldEmbroidery/40 hover:bg-goldEmbroidery/15 cursor-pointer"
+          >
+            ডিফল্ট রিসেট
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="downloadStandaloneHtmlBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-lg bg-mehendiGreen text-white font-semibold hover:opacity-95 cursor-pointer"
+            >
+              ⬇️ index.html ডাউনলোড
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-lg bg-maroonInk text-paperCard font-bold hover:bg-maroonDeep cursor-pointer"
+            >
+              ✓ সেভ ও লিঙ্ক তৈরি
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE: ANIMATIONS, COUNTDOWN, CUSTOM ILLUSTRATIONS, AUDIO -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Default wedding configuration pre-populated with Emon & Ziniya's details
+      const DEFAULT_CONFIG = {
+        groomShortBn: 'ইমন',
+        brideShortBn: 'জিনিয়া',
+        groomFullBn: 'মোঃ মনজুরুল হক (ইমন)',
+        brideFullBn: 'আফছানুর আক্তার (জিনিয়া)',
+        groomShortEn: 'Emon',
+        brideShortEn: 'Ziniya',
+        groomFullEn: 'Md. Monzurul Haque Emon',
+        brideFullEn: 'Afsanur Akter (Ziniya)',
+        groomParents: 'পিতা: ডাঃ মোঃ মোনাজুল হক ও মাতা: মোছাঃ শাহানা জামান',
+        brideParents: 'পিতা: মোঃ আমজাদ হোসেন সরকার ও মাতা: মোছাঃ শাহীনুর আক্তার',
+        groomParentsEn: 'Father: Dr. Md. Monazul Haque & Mother: Mst. Sahana Zaman',
+        brideParentsEn: 'Father: Md. Amzad Hossain Sarkar & Mother: Mst. Shahinur Akter',
+        dateCityBn: '২৫–২৭ ডিসেম্বর ২০২৬',
+        dateCityEn: '25th–27th Dec 2026',
+        banglaDate: '১০–১২ পৌষ ১৪৩৩ বঙ্গাব্দ',
+        globalMapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+        countdownTarget: '2026-12-25T16:00',
+        events: [
+          {
+            id: 'holud',
+            enabled: true,
+            titleBn: 'গায়ে হলুদ',
+            titleEn: 'Holud',
+            taglineBn: 'হলুদ ছোঁয়ায় রঙিন হোক আমাদের আনন্দের শুরু',
+            taglineEn: 'A golden celebration of turmeric, laughter & joy',
+            dateBn: 'শুক্রবার, ২৫ ডিসেম্বর ২০২৬',
+            dateEn: 'Friday, 25th Dec 2026',
+            timeBn: 'বিকাল ৪টা',
+            timeEn: '4:00 PM',
+            venueBn: 'অনুষ্ঠানস্থল',
+            venueEn: 'Celebration Venue',
+            mapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+            accentColor: '#C98A1C',
+            isoStart: '20261225T160000',
+            isoEnd: '20261225T210000'
+          },
+          {
+            id: 'wedding',
+            enabled: true,
+            titleBn: 'বিবাহ ও বিদায়',
+            titleEn: 'Bidai & Wedding',
+            taglineBn: 'শুভ লগ্নে চার হাত এক হওয়া ও ভালোবাসার বিদায়',
+            taglineEn: 'Sacred wedding vows & heartfelt Bidai',
+            dateBn: 'শনিবার, ২৬ ডিসেম্বর ২০২৬',
+            dateEn: 'Saturday, 26th Dec 2026',
+            timeBn: 'দুপুর ১টা',
+            timeEn: '1:00 PM',
+            venueBn: 'অনুষ্ঠানস্থল',
+            venueEn: 'Celebration Venue',
+            mapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+            accentColor: '#7C1B21',
+            isoStart: '20261226T130000',
+            isoEnd: '20261226T180000'
+          },
+          {
+            id: 'boubhat',
+            enabled: true,
+            titleBn: 'বৌভাত',
+            titleEn: 'Boubhat',
+            taglineBn: 'পেট খালি রেখে আসবেন, না বললেও প্লেট ভরবে',
+            taglineEn: 'Come hungry — your plate will be filled even if you say no!',
+            dateBn: 'রবিবার, ২৭ ডিসেম্বর ২০২৬',
+            dateEn: 'Sunday, 27th Dec 2026',
+            timeBn: 'দুপুর ১টা',
+            timeEn: '1:00 PM',
+            venueBn: 'অনুষ্ঠানস্থল',
+            venueEn: 'Celebration Venue',
+            mapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+            accentColor: '#B5471D',
+            isoStart: '20261227T130000',
+            isoEnd: '20261227T170000'
+          },
+          {
+            id: 'mehendi',
+            enabled: false,
+            titleBn: 'মেহেদি সন্ধ্যা',
+            titleEn: 'Mehendi Night',
+            taglineBn: 'মেহেদির রঙে রাঙা সন্ধ্যা ও মিষ্টি আড্ডা',
+            taglineEn: 'Henna patterns, music & sweet moments',
+            dateBn: 'বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬',
+            dateEn: 'Thursday, 24th Dec 2026',
+            timeBn: 'সন্ধ্যা ৬টা',
+            timeEn: '6:00 PM',
+            venueBn: 'অনুষ্ঠানস্থল',
+            venueEn: 'Celebration Venue',
+            mapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+            accentColor: '#556B2F',
+            isoStart: '20261224T180000',
+            isoEnd: '20261224T220000'
+          },
+          {
+            id: 'reception',
+            enabled: false,
+            titleBn: 'রিসেপশন',
+            titleEn: 'Reception',
+            taglineBn: 'আপনি শুধু চলে আসুন, আমাদের আনন্দে শামিল হোন',
+            taglineEn: 'Join us to celebrate our new chapter together',
+            dateBn: 'রবিবার, ২৭ ডিসেম্বর ২০২৬',
+            dateEn: 'Sunday, 27th Dec 2026',
+            timeBn: 'সন্ধ্যা ৭টা',
+            timeEn: '7:00 PM',
+            venueBn: 'অনুষ্ঠানস্থল',
+            venueEn: 'Reception Hall',
+            mapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+            accentColor: '#7C1B21',
+            isoStart: '20261227T190000',
+            isoEnd: '20261227T230000'
+          }
+        ],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80',
+            captionBn: 'প্রথম কফি আড্ডা',
+            captionEn: 'Our First Coffee Date'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
+            captionBn: 'বিকেলের রোদ্দুরে',
+            captionEn: 'Golden Afternoon Walk'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80',
+            captionBn: 'গোধূলি বেলার গল্প',
+            captionEn: 'Sunset Promises'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=600&q=80',
+            captionBn: 'একসাথে হাসিমুখে',
+            captionEn: 'Always Smiling Together'
+          }
+        ]
+      };
+
+      // Default Guestbook Wishes
+      const DEFAULT_WISHES = [
+        {
+          name: 'ফারহানা আপু',
+          attending: 'yes',
+          message: 'সারাজীবন এভাবেই হাসতে থাকো দুজন।'
+        },
+        {
+          name: 'তানভীর ও সামিয়া',
+          attending: 'yes',
+          message: 'অনেক অনেক শুভকামনা ইমন ও জিনিয়ার নতুন জীবনের জন্য!'
+        }
+      ];
+
+      const STORAGE_KEY_CONFIG = 'biyer_card_config_v2';
+      let lang = 'bn';
+      let attendingChoice = 'yes';
+      let config = loadConfigFromUrl();
+      let wishes = loadWishes();
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const textEl = document.getElementById('toastText');
+        if (!container || !textEl) return;
+        textEl.textContent = msg;
+        container.classList.remove('opacity-0', '-translate-y-2');
+        container.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          container.classList.remove('opacity-100', 'translate-y-0');
+          container.classList.add('opacity-0', '-translate-y-2');
+        }, 2800);
+      }
+
+      function toBnDigits(input) {
+        const bnMap = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(input).replace(/\d/g, (d) => bnMap[Number(d)]);
+      }
+
+      // Load/Save config in URL hash (#card=...) and localStorage
+      function loadConfigFromUrl() {
+        try {
+          if (window.location.hash && window.location.hash.startsWith('#card=')) {
+            const raw = window.location.hash.slice(6);
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+            const merged = {
+              ...DEFAULT_CONFIG,
+              ...decoded,
+              events: decoded.events || DEFAULT_CONFIG.events,
+              photos: decoded.photos || DEFAULT_CONFIG.photos
+            };
+            try { localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(merged)); } catch (e) {}
+            return merged;
+          }
+        } catch (e) {
+          console.warn('Hash parse skipped:', e);
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_CONFIG);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              ...DEFAULT_CONFIG,
+              ...parsed,
+              events: parsed.events || DEFAULT_CONFIG.events,
+              photos: parsed.photos || DEFAULT_CONFIG.photos
+            };
+          }
+        } catch (e) {
+          console.warn('LocalStorage read skipped:', e);
+        }
+
+        return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      }
+
+      function saveConfigToUrl() {
+        try {
+          const compact = btoa(unescape(encodeURIComponent(JSON.stringify(config))));
+          window.history.replaceState(null, '', '#card=' + compact);
+        } catch (e) {
+          console.warn('Hash save skipped:', e);
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
+        } catch (e) {
+          console.warn('LocalStorage save skipped:', e);
+        }
+      }
+
+      function loadWishes() {
+        try {
+          const saved = localStorage.getItem('biyer_card_wishes_v1');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return [...DEFAULT_WISHES];
+      }
+
+      function saveWishes() {
+        try {
+          localStorage.setItem('biyer_card_wishes_v1', JSON.stringify(wishes));
+        } catch (e) {}
+      }
+
+      // =====================================================================
+      // CUSTOM STORYBOOK SVG ARTWORK FOR EACH OF THE 5 EVENTS
+      // =====================================================================
+      function getEventIllustrationSvg(eventId) {
+        switch (eventId) {
+          case 'holud':
+            // Bride in yellow saree applying haldi to Groom's cheek!
+            return `
+              <svg viewBox="0 0 260 215" class="w-full h-auto" aria-label="Gaye Holud illustration">
+                <ellipse cx="130" cy="202" rx="95" ry="6" fill="rgba(61,40,36,0.1)" />
+                <!-- BRIDE IN YELLOW SAREE (Left) -->
+                <g transform="translate(26, 16)">
+                  <path d="M22 60 L66 60 L76 170 L18 170 Z" fill="#E3A72F" stroke="#3D2824" stroke-width="2" />
+                  <path d="M19 163 L75 163" stroke="#B5651D" stroke-width="3.5" />
+                  <!-- Yellow Veil with Floral Garland -->
+                  <path d="M24 20 C8 36, 8 92, 16 124 L66 112 L58 22 Z" fill="#F0B93D" stroke="#3D2824" stroke-width="1.8" />
+                  <!-- Marigold Flower Jewelry in Hair & Ear -->
+                  <circle cx="20" cy="40" r="4.5" fill="#FF9900" stroke="#3D2824" stroke-width="1.2" />
+                  <circle cx="19" cy="47" r="4.5" fill="#FFD000" stroke="#3D2824" stroke-width="1.2" />
+                  <circle cx="25" cy="53" r="4" fill="#FF9900" stroke="#3D2824" stroke-width="1.2" />
+
+                  <circle cx="42" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="47" cy="35" r="2" fill="#2E1B18" />
+                  <path d="M44 42 Q48 45 51 42" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Hand Holding Bowl of Haldi Paste -->
+                  <path d="M56 76 L76 74 L72 64 L60 64 Z" fill="#C98A1C" stroke="#3D2824" stroke-width="1.4" />
+                  <ellipse cx="66" cy="64" rx="6" ry="3" fill="#F4C430" />
+
+                  <!-- Other Hand Applying Haldi on Groom's Cheek -->
+                  <g class="anim-haldi-hand">
+                    <path d="M54 58 L88 46" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="89" cy="45" r="3.5" fill="#F4C430" />
+                  </g>
+                  <ellipse cx="36" cy="174" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+                </g>
+
+                <!-- GROOM WITH YELLOW STOLE (Right, blushing with haldi on cheeks) -->
+                <g transform="translate(122, 12)" class="anim-peek-groom">
+                  <rect x="26" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <rect x="46" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <ellipse cx="30" cy="178" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+                  <ellipse cx="54" cy="178" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+
+                  <path d="M18 64 L66 64 L72 130 L14 130 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+                  <!-- Yellow Haldi Dupatta/Stole -->
+                  <path d="M24 64 L22 122 L34 122 L35 64 Z" fill="#EBB02D" stroke="#3D2824" stroke-width="1.5" />
+                  <path d="M52 64 L58 122 L46 122 L44 64 Z" fill="#EBB02D" stroke="#3D2824" stroke-width="1.5" />
+
+                  <path d="M20 40 C16 18, 60 14, 66 36 C68 46, 58 54, 42 54 C28 54, 20 46, 20 40 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="42" cy="42" r="16" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <!-- Haldi smear on cheeks -->
+                  <ellipse cx="32" cy="46" rx="4.5" ry="3" fill="#F4C430" opacity="0.85" />
+                  <ellipse cx="52" cy="46" rx="4.5" ry="3" fill="#F4C430" opacity="0.85" />
+                  <!-- Glasses & Shy Smile -->
+                  <circle cx="36" cy="41" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <circle cx="48" cy="41" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <path d="M38 50 Q42 54 46 50" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+              </svg>`;
+
+          case 'mehendi':
+            // Couple seated on round mat in olive green outfits; Groom feeding Bride with spoon!
+            return `
+              <svg viewBox="0 0 280 205" class="w-full h-auto" aria-label="Mehendi ceremony illustration">
+                <!-- Round Floral Embroidered Floor Mat -->
+                <ellipse cx="140" cy="175" rx="115" ry="22" fill="#E6CFA3" stroke="#3D2824" stroke-width="2" />
+                <ellipse cx="140" cy="175" rx="102" ry="16" fill="none" stroke="#9C7138" stroke-width="1.4" stroke-dasharray="4 3" />
+
+                <!-- BRIDE SEATED ON LEFT IN OLIVE GREEN SAREE -->
+                <g transform="translate(46, 28)">
+                  <path d="M22 66 C12 92, 12 135, 34 144 L76 144 C82 122, 74 84, 58 66 Z" fill="#5D7034" stroke="#3D2824" stroke-width="2" />
+                  <path d="M26 138 L74 138" stroke="#D6AE66" stroke-width="3" />
+                  <circle cx="22" cy="42" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+                  <circle cx="21" cy="48" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+
+                  <circle cx="42" cy="38" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <path d="M37 37 Q40 34 43 37" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M47 37 Q50 34 53 37" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+                  <!-- Open mouth happily receiving sweet -->
+                  <circle cx="48" cy="45" r="3.5" fill="#9E1F24" stroke="#3D2824" stroke-width="1.2" />
+
+                  <!-- Both Hands Held Up Showing Henna / Mehendi Patterns -->
+                  <ellipse cx="44" cy="76" rx="6" ry="8" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+                  <ellipse cx="62" cy="74" rx="6" ry="8" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+                  <circle cx="44" cy="76" r="2.5" fill="#8C3B19" />
+                  <circle cx="62" cy="74" r="2.5" fill="#8C3B19" />
+                </g>
+
+                <!-- GROOM SEATED ON RIGHT FEEDING BRIDE WITH SPOON -->
+                <g transform="translate(136, 20)">
+                  <!-- Cross-legged Cream Trousers -->
+                  <path d="M16 128 C12 146, 84 148, 86 130 C86 118, 22 118, 16 128 Z" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <!-- Panjabi & Olive Green Shawl -->
+                  <path d="M26 62 L72 62 L78 124 L20 124 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+                  <path d="M30 62 L28 118 L39 118 L40 62 Z" fill="#5D7034" stroke="#3D2824" stroke-width="1.4" />
+                  <path d="M58 62 L63 118 L52 118 L50 62 Z" fill="#5D7034" stroke="#3D2824" stroke-width="1.4" />
+
+                  <path d="M24 38 C20 18, 64 14, 68 34 C70 44, 60 52, 46 52 C32 52, 24 44, 24 38 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="46" cy="40" r="16" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="40" cy="40" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <circle cx="52" cy="40" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <path d="M41 48 Q46 52 51 48" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Bowl of Sweets in Left Hand & Spoon Extending to Bride -->
+                  <path d="M34 94 L52 94 L49 102 L37 102 Z" fill="#D6AE66" stroke="#3D2824" stroke-width="1.4" />
+                  <circle cx="41" cy="92" r="3.5" fill="#FFFDF9" />
+                  <circle cx="46" cy="92" r="3.5" fill="#FFFDF9" />
+                  <g class="anim-haldi-hand">
+                    <line x1="26" y1="74" x2="-12" y2="54" stroke="#9C7138" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="-13" cy="53" r="3.5" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+                  </g>
+                </g>
+              </svg>`;
+
+          case 'wedding':
+            // Couple in royal red & cream wedding attire exchanging garlands / signing
+            return `
+              <svg viewBox="0 0 260 215" class="w-full h-auto" aria-label="Wedding ceremony illustration">
+                <ellipse cx="130" cy="202" rx="95" ry="6" fill="rgba(61,40,36,0.1)" />
+                <!-- BRIDE ON LEFT -->
+                <g transform="translate(34, 18)" class="anim-peek-bride">
+                  <path d="M22 60 L66 60 L76 168 L18 168 Z" fill="#8E191E" stroke="#3D2824" stroke-width="2" />
+                  <path d="M19 161 L75 161" stroke="#E2B866" stroke-width="4" />
+                  <path d="M24 20 C8 36, 8 92, 16 124 L66 112 L58 22 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="42" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="42" cy="25" r="2.8" fill="#E5B95C" />
+                  <path d="M38 35 Q41 32 44 35" fill="none" stroke="#2E1B18" stroke-width="1.7" />
+                  <path d="M47 35 Q50 32 53 35" fill="none" stroke="#2E1B18" stroke-width="1.7" />
+                  <path d="M42 42 Q46 45 50 42" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+                  <ellipse cx="36" cy="172" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+                </g>
+
+                <!-- GROOM ON RIGHT -->
+                <g transform="translate(124, 12)">
+                  <rect x="26" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <rect x="46" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <ellipse cx="30" cy="178" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+                  <ellipse cx="54" cy="178" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+
+                  <path d="M18 64 L66 64 L72 130 L14 130 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+                  <path d="M24 64 L22 122 L34 122 L35 64 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.5" />
+                  <path d="M52 64 L58 122 L46 122 L44 64 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.5" />
+
+                  <path d="M20 40 C16 18, 60 14, 66 36 C68 46, 58 54, 42 54 C28 54, 20 46, 20 40 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="42" cy="42" r="16" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="36" cy="41" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <circle cx="48" cy="41" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <path d="M38 50 Q42 54 46 50" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+
+                <!-- Floral Garland Held Between Both -->
+                <g class="anim-peek-groom">
+                  <path d="M90 88 Q122 116 154 88" fill="none" stroke="#FFFDF9" stroke-width="7" stroke-linecap="round" />
+                  <path d="M90 88 Q122 116 154 88" fill="none" stroke="#B93429" stroke-width="3.5" stroke-dasharray="4 4" stroke-linecap="round" />
+                </g>
+              </svg>`;
+
+          case 'reception':
+            // Groom carrying tall stack of wedding gift boxes/dalas while Bride points ahead!
+            return `
+              <svg viewBox="0 0 280 220" class="w-full h-auto" aria-label="Reception illustration with groom carrying stack of gift boxes">
+                <ellipse cx="145" cy="206" rx="115" ry="6" fill="rgba(61,40,36,0.1)" />
+
+                <!-- GROOM CARRYING TALL STACK OF DALAS / GIFT BOXES (Left) -->
+                <g transform="translate(22, 10)" class="anim-stride-delay">
+                  <rect x="26" y="132" width="12" height="52" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <rect x="46" y="132" width="12" height="52" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <ellipse cx="28" cy="186" rx="9" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+                  <ellipse cx="52" cy="186" rx="9" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+
+                  <path d="M22 72 L62 72 L68 136 L18 136 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+                  <path d="M26 72 L24 128 L35 128 L36 72 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+
+                  <path d="M18 46 C14 26, 56 22, 60 42 C62 52, 52 58, 38 58 C24 58, 18 52, 18 46 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="38" cy="48" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="33" cy="47" r="5" fill="none" stroke="#3D2824" stroke-width="1.5" />
+                  <circle cx="44" cy="47" r="5" fill="none" stroke="#3D2824" stroke-width="1.5" />
+                  <!-- Sweat drop showing playful effort -->
+                  <path d="M14 40 Q10 47 14 50 Q18 47 14 40 Z" fill="#8ECAE6" stroke="#3D2824" stroke-width="1" />
+
+                  <!-- Tall Stack of 5 Wrapped Gift Dalas -->
+                  <g transform="translate(50, 4)">
+                    <rect x="2" y="96" width="54" height="18" rx="7" fill="#C83E32" stroke="#3D2824" stroke-width="1.6" />
+                    <rect x="4" y="78" width="50" height="18" rx="7" fill="#F0D8A8" stroke="#3D2824" stroke-width="1.6" />
+                    <rect x="6" y="60" width="46" height="18" rx="7" fill="#C83E32" stroke="#3D2824" stroke-width="1.6" />
+                    <rect x="8" y="42" width="42" height="18" rx="7" fill="#F0D8A8" stroke="#3D2824" stroke-width="1.6" />
+                    <rect x="10" y="24" width="38" height="18" rx="7" fill="#E3A72F" stroke="#3D2824" stroke-width="1.6" />
+                    <!-- Ribbon bows on each box -->
+                    <path d="M24 24 L34 24 M26 42 L32 42 M26 60 L32 60 M26 78 L32 78 M26 96 L32 96" stroke="#8E191E" stroke-width="3" />
+                  </g>
+                </g>
+
+                <!-- BRIDE WALKING PROUDLY & POINTING THE WAY (Right) -->
+                <g transform="translate(154, 24)" class="anim-stride">
+                  <path d="M22 60 L66 60 L78 168 L18 168 Z" fill="#8E191E" stroke="#3D2824" stroke-width="2" />
+                  <path d="M19 161 L77 161" stroke="#E2B866" stroke-width="3.5" />
+                  <path d="M24 20 C8 36, 8 92, 16 124 L66 112 L58 22 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="42" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="47" cy="35" r="2" fill="#2E1B18" />
+                  <path d="M44 42 Q48 45 51 42" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+                  <!-- Pointing arm -->
+                  <path d="M62 66 L96 54" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+                  <ellipse cx="34" cy="172" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+                  <ellipse cx="64" cy="172" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+                </g>
+              </svg>`;
+
+          case 'boubhat':
+          default:
+            // Bride serving biryani/kacchi to Groom sitting happily on floor mat!
+            return `
+              <svg viewBox="0 0 280 215" class="w-full h-auto" aria-label="Boubhat feast illustration with bride serving biryani to groom">
+                <!-- Woven Bamboo Floor Mat -->
+                <polygon points="34,196 168,186 154,158 22,166" fill="#D49B54" stroke="#3D2824" stroke-width="1.8" />
+
+                <!-- GROOM SEATED ON MAT WITH HANDS RAISED HAPPILY (Left) -->
+                <g transform="translate(36, 36)">
+                  <!-- Crossed legs -->
+                  <path d="M14 114 C10 132, 78 134, 80 116 C80 104, 20 104, 14 114 Z" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+                  <path d="M22 52 L68 52 L74 112 L16 112 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+                  <path d="M26 52 L24 106 L35 106 L36 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+                  <path d="M54 52 L59 106 L48 106 L46 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+
+                  <path d="M20 28 C16 10, 60 6, 64 26 C66 36, 56 44, 42 44 C28 44, 20 36, 20 28 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="42" cy="30" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="36" cy="30" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <circle cx="48" cy="30" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+                  <path d="M37 38 Q42 43 47 38" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Plate Piled with Biryani -->
+                  <ellipse cx="64" cy="142" rx="26" ry="7" fill="#E6CFA3" stroke="#3D2824" stroke-width="1.6" />
+                  <path d="M44 141 Q64 120 84 141 Z" fill="#E5A93B" stroke="#3D2824" stroke-width="1.3" />
+                </g>
+
+                <!-- BRIDE STANDING & SERVING BIRYANI WITH LADLE (Right) -->
+                <g transform="translate(154, 18)">
+                  <path d="M22 58 L68 58 L78 164 L18 164 Z" fill="#B5471D" stroke="#3D2824" stroke-width="2" />
+                  <path d="M19 157 L77 157" stroke="#E2B866" stroke-width="3.5" />
+                  <path d="M24 18 C8 34, 8 90, 16 122 L66 110 L58 20 Z" fill="#C45324" stroke="#3D2824" stroke-width="1.8" />
+
+                  <circle cx="40" cy="34" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+                  <circle cx="35" cy="33" r="2" fill="#2E1B18" />
+                  <path d="M31 40 Q35 44 39 40" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Brass Serving Bowl & Ladle -->
+                  <path d="M8 74 L36 74 L31 86 L13 86 Z" fill="#D6AE66" stroke="#3D2824" stroke-width="1.5" />
+                  <path d="M10 74 Q22 64 34 74 Z" fill="#E5A93B" />
+                  <g class="anim-ladle">
+                    <line x1="12" y1="76" x2="-24" y2="112" stroke="#9C7138" stroke-width="2.5" stroke-linecap="round" />
+                    <ellipse cx="-25" cy="113" rx="6" ry="3.5" fill="#D6AE66" stroke="#3D2824" stroke-width="1.4" />
+                  </g>
+
+                  <ellipse cx="38" cy="168" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+                  <ellipse cx="56" cy="168" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+                </g>
+              </svg>`;
+        }
+      }
+
+      // Generate downloadable .ics Calendar file for each event
+      function downloadEventIcs(ev) {
+        try {
+          const title = `${ev.titleBn} (${ev.titleEn}) - ${config.groomShortBn} & ${config.brideShortBn}`;
+          const location = `${ev.venueBn} (${ev.venueEn})`;
+          const description = `${ev.taglineBn} | ${ev.taglineEn}`;
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Online Biyer Card//BN//EN',
+            'BEGIN:VEVENT',
+            `UID:${ev.id}-${Date.now()}@biyercard`,
+            `DTSTAMP:${ev.isoStart}Z`,
+            `DTSTART:${ev.isoStart}`,
+            `DTEND:${ev.isoEnd}`,
+            `SUMMARY:${title}`,
+            `LOCATION:${location}`,
+            `DESCRIPTION:${description}`,
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${ev.id}-wedding-event.ics`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(lang === 'bn' ? 'ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে!' : 'Calendar (.ics) saved!');
+        } catch (err) {
+          showToast(lang === 'bn' ? 'ক্যালেন্ডার তৈরি করা যায়নি' : 'Could not create calendar file');
+        }
+      }
+
+      // Render all active events in Screen 5
+      function renderEvents() {
+        const container = document.getElementById('eventsListContainer');
+        if (!container) return;
+        const activeEvents = config.events.filter((e) => e.enabled);
+        const countLabel = document.getElementById('eventsCountSubtitle');
+
+        if (activeEvents.length === 1) {
+          countLabel.textContent = lang === 'bn'
+            ? 'আপনি আমাদের আয়োজনে সাদরে আমন্ত্রিত'
+            : 'You are cordially invited to our celebration';
+        } else if (lang === 'bn') {
+          countLabel.textContent = `আপনি ${toBnDigits(activeEvents.length)}টা আয়োজনে আমন্ত্রিত`;
+        } else {
+          countLabel.textContent = `You are invited to ${activeEvents.length} celebrations`;
+        }
+
+        container.innerHTML = '';
+        activeEvents.forEach((ev) => {
+          const card = document.createElement('article');
+          card.className = 'story-reveal is-shown text-center px-2';
+
+          const title = lang === 'bn' ? ev.titleBn : ev.titleEn;
+          const tagline = lang === 'bn' ? ev.taglineBn : ev.taglineEn;
+          const dateTxt = lang === 'bn' ? ev.dateBn : ev.dateEn;
+          const timeTxt = lang === 'bn' ? ev.timeBn : ev.timeEn;
+          const venueTxt = lang === 'bn' ? ev.venueBn : ev.venueEn;
+          const mapLabel = lang === 'bn' ? 'ম্যাপে দেখুন' : 'View Map';
+          const calLabel = lang === 'bn' ? 'ক্যালেন্ডারে রাখুন' : 'Add to Calendar';
+          const resolvedMapUrl = ev.mapUrl || config.globalMapUrl || 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=';
+
+          card.innerHTML = `
+            <div
+              data-scene="${escapeHtml(ev.id)}"
+              role="button"
+              tabindex="0"
+              class="interactive-scene w-[235px] sm:w-[255px] mx-auto mb-2"
+            >
+              ${getEventIllustrationSvg(ev.id)}
+            </div>
+            <h3 class="font-bnCalligraphy text-2xl sm:text-3xl" style="color: ${ev.accentColor || '#7C1B21'}">
+              ${escapeHtml(title)}
+            </h3>
+            <p class="text-xs sm:text-sm text-sepiaMuted mt-1 max-w-xs mx-auto">
+              ${escapeHtml(tagline)}
+            </p>
+            <div class="mt-3 space-y-0.5">
+              <p class="font-bnSerif text-sm sm:text-base font-bold text-sepiaText">
+                ${escapeHtml(dateTxt)}
+              </p>
+              <p class="font-bnSerif text-sm font-semibold text-sepiaText">
+                ${escapeHtml(timeTxt)}
+              </p>
+              <p class="text-xs text-sepiaMuted">
+                ${escapeHtml(venueTxt)}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-center gap-2.5">
+              <a
+                href="${escapeHtml(resolvedMapUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-lg bg-paperCard border border-sepiaText/25 text-xs font-semibold text-sepiaText hover:border-maroonInk hover:text-maroonInk transition"
+              >
+                📍 ${mapLabel}
+              </a>
+              <button
+                type="button"
+                data-ics-id="${escapeHtml(ev.id)}"
+                class="px-3.5 py-2 rounded-lg bg-paperCard border border-sepiaText/25 text-xs font-semibold text-sepiaText hover:border-maroonInk hover:text-maroonInk transition cursor-pointer"
+              >
+                📅 ${calLabel}
+              </button>
+            </div>
+          `;
+
+          const icsBtn = card.querySelector('[data-ics-id]');
+          if (icsBtn) {
+            icsBtn.addEventListener('click', () => downloadEventIcs(ev));
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      // Render 2x2 Polaroid Photo Gallery ("কিছু মুহূর্ত")
+      function renderPhotoGallery() {
+        const grid = document.getElementById('photoGalleryGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        const tilts = ['-rotate-2', 'rotate-2', 'rotate-1', '-rotate-1'];
+
+        config.photos.forEach((photo, index) => {
+          const cap = lang === 'bn' ? photo.captionBn : (photo.captionEn || photo.captionBn);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `polaroid-card text-left cursor-pointer ${tilts[index % tilts.length]}`;
+
+          card.innerHTML = `
+            <div class="aspect-square w-full overflow-hidden rounded-[2px] bg-paperWarm">
+              <img
+                src="${escapeHtml(photo.url)}"
+                alt="${escapeHtml(cap)}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/400x400/FAF5EE/6B161B?text=Emon+%26+Ziniya'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <p class="mt-2 text-center font-bnSerif text-[11px] text-sepiaMuted truncate px-1">
+              ${escapeHtml(cap)}
+            </p>
+          `;
+
+          card.addEventListener('click', () => {
+            const lb = document.getElementById('photoLightbox');
+            document.getElementById('lightboxImg').src = photo.url;
+            document.getElementById('lightboxCaption').textContent = cap;
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // Render Guestbook Wishes ("সবার শুভেচ্ছা")
+      function renderWishes() {
+        const list = document.getElementById('wishesListContainer');
+        if (!list) return;
+        list.innerHTML = '';
+
+        wishes.forEach((w) => {
+          const div = document.createElement('div');
+          div.className = 'py-2 px-3 text-center';
+          div.innerHTML = `
+            <p class="text-xs sm:text-sm text-sepiaText leading-relaxed">
+              “${escapeHtml(w.message)}”
+            </p>
+            <p class="mt-1 text-xs font-bnSerif font-bold text-sepiaMuted">
+              — ${escapeHtml(w.name)}
+            </p>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Apply all text & data to DOM in active language
+      function updateAllUI() {
+        const isBn = lang === 'bn';
+        const couplePair = isBn
+          ? `${config.groomShortBn} ও ${config.brideShortBn}`
+          : `${config.groomShortEn} & ${config.brideShortEn}`;
+
+        document.title = isBn
+          ? `${couplePair} — শুভ বিবাহের আমন্ত্রণ`
+          : `${couplePair} — Wedding Invitation`;
+
+        // Language pill highlight
+        const bnBtn = document.getElementById('langBnBtn');
+        const enBtn = document.getElementById('langEnBtn');
+        if (isBn) {
+          bnBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-maroonInk text-paperCard transition cursor-pointer';
+          enBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold text-sepiaMuted hover:text-maroonInk transition cursor-pointer';
+        } else {
+          enBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-maroonInk text-paperCard transition cursor-pointer';
+          bnBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold text-sepiaMuted hover:text-maroonInk transition cursor-pointer';
+        }
+
+        document.getElementById('editBtnLabel').textContent = isBn ? 'এডিট করুন' : 'Customize';
+        document.getElementById('heroEnvelopeHeading').textContent = isBn ? 'একটা দাওয়াত আছে' : 'You Have an Invitation';
+        document.getElementById('envelopeCoupleNames').textContent = couplePair;
+        document.getElementById('innerPreviewCouple').textContent = couplePair;
+        document.getElementById('innerPreviewDate').textContent = isBn ? config.dateCityBn : config.dateCityEn;
+        document.getElementById('sealPromptLabel').textContent = isBn ? 'সিলটা ছুঁয়ে খুলুন' : 'Tap or scroll to break the seal';
+        document.getElementById('scrollDownCue').firstElementChild.textContent = isBn
+          ? 'নিচে স্ক্রল করুন অথবা সিলে ট্যাপ করুন'
+          : 'Scroll down or tap the seal to open';
+
+        // Screen 2
+        document.getElementById('weAreGettingMarriedHeading').textContent = isBn ? 'আমরা বিয়ে করছি!' : 'We Are Getting Married!';
+        document.getElementById('announceCoupleNames').textContent = couplePair;
+        document.getElementById('announceDateCity').textContent = isBn ? config.dateCityBn : config.dateCityEn;
+        document.getElementById('announceBanglaDate').textContent = isBn ? config.banglaDate : '';
+
+        // Screen 3
+        document.getElementById('bismillahText').textContent = isBn ? 'বিসমিল্লাহির রাহমানির রাহিম' : 'In the Name of Allah, the Most Gracious';
+        document.getElementById('bothFamiliesHeading').textContent = isBn ? 'দুই পরিবারের পক্ষ থেকে' : 'From Both Families';
+        document.getElementById('groomParentsDisplay').textContent = isBn ? config.groomParents : (config.groomParentsEn || config.groomParents);
+        document.getElementById('groomNameCardDisplay').textContent = isBn ? (config.groomFullBn || config.groomShortBn) : (config.groomFullEn || config.groomShortEn);
+        document.getElementById('brideParentsDisplay').textContent = isBn ? config.brideParents : (config.brideParentsEn || config.brideParents);
+        document.getElementById('brideNameCardDisplay').textContent = isBn ? (config.brideFullBn || config.brideShortBn) : (config.brideFullEn || config.brideShortEn);
+        document.getElementById('cardBlessingNote').textContent = isBn
+          ? 'ওদের নতুন জীবনের শুরুতে আপনাকে পাশে চাই। আপনার দোয়া ছাড়া আয়োজনটা পুরো হবে না।'
+          : 'We warmly wish for your presence as they begin their new journey together. Our celebration is incomplete without your blessings.';
+
+        // Screen 4
+        document.getElementById('countdownHeading').textContent = isBn ? 'আর মাত্র' : 'Only';
+        document.getElementById('cdDaysLabel').textContent = isBn ? 'দিন' : 'Days';
+        document.getElementById('cdHoursLabel').textContent = isBn ? 'ঘণ্টা' : 'Hours';
+        document.getElementById('cdMinutesLabel').textContent = isBn ? 'মিনিট' : 'Minutes';
+        document.getElementById('cdSecondsLabel').textContent = isBn ? 'সেকেন্ড' : 'Seconds';
+        document.getElementById('countdownSubtext').textContent = isBn ? 'ওর আর তর সইছে না' : "He simply can't wait anymore!";
+
+        // Screen 5
+        document.getElementById('eventsSectionHeading').textContent = isBn ? 'কবে, কোথায়' : 'When & Where';
+        renderEvents();
+
+        // Screen 6
+        document.getElementById('memoriesHeading').textContent = isBn ? 'কিছু মুহূর্ত' : 'A Few Moments';
+        renderPhotoGallery();
+
+        // Screen 7
+        document.getElementById('rsvpMainHeading').textContent = isBn ? 'আপনি কি আসছেন?' : 'Are You Coming?';
+        document.getElementById('rsvpSubHeading').textContent = isBn ? 'চিঠিটা বাক্সে ফেলে দিন, আমরা পেয়ে যাব' : 'Drop your letter in the postbox, we will receive it';
+        document.getElementById('rsvpNameLabel').textContent = isBn ? 'আপনার নাম' : 'Your Name';
+        document.getElementById('attendYesBtn').textContent = isBn ? 'হ্যাঁ, আসছি' : 'Yes, Coming';
+        document.getElementById('attendNoBtn').textContent = isBn ? 'পারছি না' : "Can't Make It";
+        document.getElementById('rsvpWishLabel').textContent = isBn ? 'দুজনের জন্য কিছু লিখবেন? (না লিখলেও চলবে)' : 'Write a note for the couple? (Optional)';
+        document.getElementById('submitLetterBtn').textContent = isBn ? 'চিঠি পাঠান' : 'Send Letter';
+        document.getElementById('wishesWallHeading').textContent = isBn ? 'সবার শুভেচ্ছা' : 'Warm Wishes';
+        document.getElementById('copyLinkBtnText').textContent = isBn ? 'শেয়ার লিঙ্ক কপি করুন' : 'Copy Share Link';
+        document.getElementById('footerEditBtnText').textContent = isBn ? 'নিজের নামে এডিট করুন' : 'Customize Card';
+
+        renderWishes();
+        updateCountdownClock();
+      }
+
+      // =====================================================================
+      // SCROLL-DRIVEN & TAP-DRIVEN ENVELOPE SEAL OPENING ANIMATION
+      // =====================================================================
+      const envelopeSection = document.getElementById('envelopeScrollSection');
+      const flapEl = document.getElementById('envelopeTopFlap');
+      const sealAnchor = document.getElementById('waxSealAnchor');
+      const crackLines = document.getElementById('waxCrackLines');
+      const twineLayer = document.getElementById('crimsonTwineLayer');
+      const peekingCouple = document.getElementById('peekingCoupleContainer');
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function updateEnvelopeAnimation() {
+        if (!envelopeSection) return;
+        const rect = envelopeSection.getBoundingClientRect();
+        const totalScroll = envelopeSection.offsetHeight - window.innerHeight;
+        const progress = totalScroll > 0 ? clamp(-rect.top / totalScroll, 0, 1) : 0;
+
+        // 1. Seal cracks & unfastens (0 -> 0.35)
+        const sealPhase = clamp(progress / 0.35, 0, 1);
+        if (crackLines) {
+          crackLines.style.opacity = sealPhase > 0.15 ? String(clamp((sealPhase - 0.15) * 1.8, 0, 1)) : '0';
+        }
+        const sealScale = 1 + sealPhase * 0.22;
+        const sealOpacity = 1 - clamp((sealPhase - 0.5) * 2, 0, 1);
+        if (sealAnchor) {
+          sealAnchor.style.transform = `translate(-50%, -50%) scale(${sealScale})`;
+          sealAnchor.style.opacity = String(sealOpacity);
+          sealAnchor.style.pointerEvents = sealOpacity < 0.2 ? 'none' : 'auto';
+        }
+        if (twineLayer) {
+          twineLayer.style.opacity = String(sealOpacity);
+        }
+
+        // 2. Top Flap Hinges Upward (0.28 -> 0.85)
+        const flapPhase = clamp((progress - 0.28) / 0.57, 0, 1);
+        const angle = -flapPhase * 175;
+        if (flapEl) {
+          flapEl.style.transform = `rotateX(${angle}deg)`;
+          flapEl.style.zIndex = flapPhase > 0.52 ? '5' : '30';
+        }
+
+        // 3. Peeking couple lifts slightly upward with delight
+        if (peekingCouple) {
+          peekingCouple.style.transform = `translateY(${-flapPhase * 14}px)`;
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        window.requestAnimationFrame(updateEnvelopeAnimation);
+      }, { passive: true });
+
+      // Tapping the Crimson Wax Seal triggers smooth scroll open to Screen 2!
+      document.getElementById('waxSealButton').addEventListener('click', () => {
+        const announceEl = document.getElementById('announcementSection');
+        if (announceEl) {
+          announceEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // =====================================================================
+      // LIVE HEARTBEAT COUNTDOWN CLOCK
+      // =====================================================================
+      function updateCountdownClock() {
+        const target = new Date(config.countdownTarget || '2026-12-25T16:00:00').getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const pad = (n) => String(n).padStart(2, '0');
+        const fmt = (val) => (lang === 'bn' ? toBnDigits(pad(val)) : pad(val));
+
+        document.getElementById('cdDays').textContent = fmt(days);
+        document.getElementById('cdHours').textContent = fmt(hours);
+        document.getElementById('cdMinutes').textContent = fmt(mins);
+        document.getElementById('cdSeconds').textContent = fmt(secs);
+      }
+      setInterval(updateCountdownClock, 1000);
+
+      // =====================================================================
+      // BANGLA ADHUNIK WEDDING ROMANTIC MELODY (Bansuri Flute + Acoustic Guitar)
+      // =====================================================================
+      let audioCtx = null;
+      let musicPlaying = false;
+      let melodyTimer = null;
+
+      function toggleBackgroundMelody() {
+        const iconOff = document.getElementById('musicIconOff');
+        const iconOn = document.getElementById('musicIconOn');
+
+        if (musicPlaying) {
+          musicPlaying = false;
+          clearTimeout(melodyTimer);
+          iconOff.classList.remove('hidden');
+          iconOn.classList.add('hidden');
+          return;
+        }
+
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          musicPlaying = true;
+          iconOff.classList.add('hidden');
+          iconOn.classList.remove('hidden');
+
+          // Expressive Bangla Adhunik Romantic Wedding Song Phrase ("Hoyto Tomari Jonno / Aaj Ei DinTake" feel)
+          // Each item: [leadFreq (Bansuri/Violin), bassFreq (Guitar Chord Root), durationSec]
+          const songSequence = [
+            // Line 1: Soulful rising romantic hook
+            [329.63, 130.81, 0.48], // E4 + C3
+            [392.00, 0,      0.48], // G4
+            [440.00, 164.81, 0.72], // A4 + E3
+            [493.88, 0,      0.48], // B4
+            [523.25, 174.61, 0.96], // C5 + F3
+            [493.88, 0,      0.48], // B4
+            [440.00, 196.00, 0.96], // A4 + G3
+
+            // Line 2: Tender answering phrase
+            [392.00, 130.81, 0.48], // G4 + C3
+            [440.00, 0,      0.48], // A4
+            [493.88, 164.81, 0.72], // B4 + E3
+            [440.00, 0,      0.48], // A4
+            [392.00, 174.61, 0.96], // G4 + F3
+            [349.23, 0,      0.48], // F4
+            [329.63, 130.81, 1.10], // E4 + C3
+
+            // Line 3: Joyful wedding chorus lift
+            [523.25, 174.61, 0.48], // C5 + F3
+            [587.33, 0,      0.48], // D5
+            [659.25, 130.81, 0.85], // E5 + C3
+            [587.33, 0,      0.48], // D5
+            [523.25, 196.00, 0.72], // C5 + G3
+            [493.88, 0,      0.48], // B4
+            [440.00, 220.00, 0.96], // A4 + A3
+
+            // Line 4: Sweet resolution
+            [392.00, 174.61, 0.48], // G4 + F3
+            [440.00, 0,      0.48], // A4
+            [392.00, 196.00, 0.72], // G4 + G3
+            [329.63, 0,      0.48], // E4
+            [293.66, 196.00, 0.72], // D4 + G3
+            [261.63, 130.81, 1.35]  // C4 + C3
+          ];
+
+          let idx = 0;
+
+          const playNextPhrase = () => {
+            if (!musicPlaying || !audioCtx) return;
+            const [leadFreq, bassFreq, dur] = songSequence[idx % songSequence.length];
+            const now = audioCtx.currentTime;
+
+            // 1. Warm Bansuri / Acoustic Lead Voice with gentle vibrato
+            const leadOsc = audioCtx.createOscillator();
+            const subOsc = audioCtx.createOscillator();
+            const vibrato = audioCtx.createOscillator();
+            const vibratoGain = audioCtx.createGain();
+            const leadGain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            leadOsc.type = 'triangle';
+            subOsc.type = 'sine';
+            leadOsc.frequency.setValueAtTime(leadFreq, now);
+            subOsc.frequency.setValueAtTime(leadFreq * 2, now); // Soft octave shimmer
+
+            // Expressive Bangla vocal/flute vibrato
+            vibrato.frequency.setValueAtTime(5.2, now);
+            vibratoGain.gain.setValueAtTime(3.2, now);
+            vibrato.connect(vibratoGain);
+            vibratoGain.connect(leadOsc.frequency);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1450, now);
+
+            leadGain.gain.setValueAtTime(0.0001, now);
+            leadGain.gain.exponentialRampToValueAtTime(0.065, now + 0.09);
+            leadGain.gain.exponentialRampToValueAtTime(0.042, now + dur * 0.65);
+            leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.25);
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.18, now);
+
+            leadOsc.connect(filter);
+            subOsc.connect(subGain);
+            subGain.connect(filter);
+            filter.connect(leadGain);
+            leadGain.connect(audioCtx.destination);
+
+            leadOsc.start(now);
+            subOsc.start(now);
+            vibrato.start(now);
+            leadOsc.stop(now + dur + 0.3);
+            subOsc.stop(now + dur + 0.3);
+            vibrato.stop(now + dur + 0.3);
+
+            // 2. Warm Plucked Acoustic Guitar / Tanpura Chord Bass on downbeats
+            if (bassFreq > 0) {
+              const bassOsc = audioCtx.createOscillator();
+              const fifthOsc = audioCtx.createOscillator();
+              const bassGain = audioCtx.createGain();
+              bassOsc.type = 'sine';
+              fifthOsc.type = 'triangle';
+              bassOsc.frequency.setValueAtTime(bassFreq, now);
+              fifthOsc.frequency.setValueAtTime(bassFreq * 1.5, now);
+
+              const fifthGain = audioCtx.createGain();
+              fifthGain.gain.setValueAtTime(0.25, now);
+
+              bassGain.gain.setValueAtTime(0.0001, now);
+              bassGain.gain.exponentialRampToValueAtTime(0.045, now + 0.05);
+              bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+              bassOsc.connect(bassGain);
+              fifthOsc.connect(fifthGain);
+              fifthGain.connect(bassGain);
+              bassGain.connect(audioCtx.destination);
+
+              bassOsc.start(now);
+              fifthOsc.start(now);
+              bassOsc.stop(now + 1.2);
+              fifthOsc.stop(now + 1.2);
+            }
+
+            idx++;
+            melodyTimer = setTimeout(playNextPhrase, dur * 1000);
+          };
+
+          playNextPhrase();
+          showToast(lang === 'bn' ? 'বাংলা আধুনিক বিয়ের সুর চালু হয়েছে 🎶' : 'Bangla Adhunik wedding melody playing 🎶');
+        } catch (err) {
+          console.warn('Audio playback unavailable:', err);
+        }
+      }
+
+      document.getElementById('musicToggleBtn').addEventListener('click', toggleBackgroundMelody);
+
+      // =====================================================================
+      // CUSTOMIZE DRAWER MODAL (EDIT NAMES, 5 EVENTS, PHOTOS & DOWNLOAD)
+      // =====================================================================
+      const customizeModal = document.getElementById('customizeModal');
+      const cardEditorForm = document.getElementById('cardEditorForm');
+
+      function populateEditorModal() {
+        cardEditorForm.elements.groomShortBn.value = config.groomShortBn;
+        cardEditorForm.elements.brideShortBn.value = config.brideShortBn;
+        cardEditorForm.elements.groomFullBn.value = config.groomFullBn || config.groomShortBn;
+        cardEditorForm.elements.brideFullBn.value = config.brideFullBn || config.brideShortBn;
+        cardEditorForm.elements.groomShortEn.value = config.groomShortEn;
+        cardEditorForm.elements.brideShortEn.value = config.brideShortEn;
+        cardEditorForm.elements.groomFullEn.value = config.groomFullEn || config.groomShortEn;
+        cardEditorForm.elements.brideFullEn.value = config.brideFullEn || config.brideShortEn;
+        cardEditorForm.elements.groomParents.value = config.groomParents;
+        cardEditorForm.elements.brideParents.value = config.brideParents;
+        cardEditorForm.elements.groomParentsEn.value = config.groomParentsEn || '';
+        cardEditorForm.elements.brideParentsEn.value = config.brideParentsEn || '';
+        cardEditorForm.elements.dateCityBn.value = config.dateCityBn;
+        cardEditorForm.elements.dateCityEn.value = config.dateCityEn || '';
+        cardEditorForm.elements.banglaDate.value = config.banglaDate;
+        cardEditorForm.elements.globalMapUrl.value = config.globalMapUrl || 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=';
+        cardEditorForm.elements.countdownTarget.value = config.countdownTarget;
+
+        // Populate 5 events
+        const eventsHolder = document.getElementById('editorEventsFields');
+        eventsHolder.innerHTML = '';
+        config.events.forEach((ev, idx) => {
+          const box = document.createElement('div');
+          box.className = 'p-3 rounded-lg bg-paperBg border border-goldEmbroidery/30 space-y-2';
+          box.innerHTML = `
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-2 font-bold text-maroonInk cursor-pointer">
+                <input type="checkbox" data-ev-idx="${idx}" data-field="enabled" ${ev.enabled ? 'checked' : ''} class="accent-maroonInk" />
+                <span>আয়োজন ${idx + 1}: ${ev.titleBn}</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="${escapeHtml(ev.titleBn)}" data-ev-idx="${idx}" data-field="titleBn" placeholder="অনুষ্ঠানের নাম" class="px-2.5 py-1.5 rounded bg-white border border-goldEmbroidery/35" />
+              <input type="text" value="${escapeHtml(ev.taglineBn)}" data-ev-idx="${idx}" data-field="taglineBn" placeholder="মজার ট্যাগলাইন" class="px-2.5 py-1.5 rounded bg-white border border-goldEmbroidery/35" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="${escapeHtml(ev.dateBn)}" data-ev-idx="${idx}" data-field="dateBn" placeholder="তারিখ" class="px-2.5 py-1.5 rounded bg-white border border-goldEmbroidery/35" />
+              <input type="text" value="${escapeHtml(ev.timeBn)}" data-ev-idx="${idx}" data-field="timeBn" placeholder="সময়" class="px-2.5 py-1.5 rounded bg-white border border-goldEmbroidery/35" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="${escapeHtml(ev.venueBn)}" data-ev-idx="${idx}" data-field="venueBn" placeholder="ভেন্যু" class="px-2.5 py-1.5 rounded bg-white border border-goldEmbroidery/35" />
+              <input type="url" value="${escapeHtml(ev.mapUrl)}" data-ev-idx="${idx}" data-field="mapUrl" placeholder="Google Maps লিঙ্ক" class="px-2.5 py-1.5 rounded bg-white border border-goldEmbroidery/35" />
+            </div>
+          `;
+          eventsHolder.appendChild(box);
+        });
+
+        // Populate 4 photos
+        const photosHolder = document.getElementById('editorPhotosFields');
+        photosHolder.innerHTML = '';
+        config.photos.forEach((ph, idx) => {
+          const pBox = document.createElement('div');
+          pBox.className = 'p-2.5 rounded-lg bg-paperBg border border-goldEmbroidery/30 space-y-1.5';
+          pBox.innerHTML = `
+            <span class="block font-semibold text-maroonInk">ছবি ${idx + 1}</span>
+            <input type="file" accept="image/*" data-photo-file="${idx}" class="w-full text-[11px]" />
+            <input type="text" value="${escapeHtml(ph.url)}" data-photo-url="${idx}" placeholder="অথবা ছবির URL দিন" class="w-full px-2 py-1 rounded bg-white border border-goldEmbroidery/35 text-[11px]" />
+            <input type="text" value="${escapeHtml(ph.captionBn)}" data-photo-cap="${idx}" placeholder="ক্যাপশন" class="w-full px-2 py-1 rounded bg-white border border-goldEmbroidery/35 text-[11px]" />
+          `;
+          photosHolder.appendChild(pBox);
+        });
+
+        // Handle local image upload compressed to canvas data URL
+        photosHolder.querySelectorAll('input[data-photo-file]').forEach((fileInput) => {
+          fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            const idx = Number(fileInput.getAttribute('data-photo-file'));
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxDim = 560;
+                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                const urlInput = photosHolder.querySelector(`input[data-photo-url="${idx}"]`);
+                if (urlInput) urlInput.value = dataUrl;
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      }
+
+      function readFormIntoConfig() {
+        config.groomShortBn = cardEditorForm.elements.groomShortBn.value.trim();
+        config.brideShortBn = cardEditorForm.elements.brideShortBn.value.trim();
+        config.groomFullBn = cardEditorForm.elements.groomFullBn.value.trim();
+        config.brideFullBn = cardEditorForm.elements.brideFullBn.value.trim();
+        config.groomShortEn = cardEditorForm.elements.groomShortEn.value.trim();
+        config.brideShortEn = cardEditorForm.elements.brideShortEn.value.trim();
+        config.groomFullEn = cardEditorForm.elements.groomFullEn.value.trim();
+        config.brideFullEn = cardEditorForm.elements.brideFullEn.value.trim();
+        config.groomParents = cardEditorForm.elements.groomParents.value.trim();
+        config.brideParents = cardEditorForm.elements.brideParents.value.trim();
+        config.groomParentsEn = cardEditorForm.elements.groomParentsEn.value.trim();
+        config.brideParentsEn = cardEditorForm.elements.brideParentsEn.value.trim();
+        config.dateCityBn = cardEditorForm.elements.dateCityBn.value.trim();
+        config.dateCityEn = cardEditorForm.elements.dateCityEn.value.trim();
+        config.banglaDate = cardEditorForm.elements.banglaDate.value.trim();
+        const updatedGlobalMap = cardEditorForm.elements.globalMapUrl.value.trim() || 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=';
+        config.globalMapUrl = updatedGlobalMap;
+        config.countdownTarget = cardEditorForm.elements.countdownTarget.value;
+
+        document.getElementById('editorEventsFields').querySelectorAll('[data-ev-idx]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-ev-idx'));
+          const field = el.getAttribute('data-field');
+          if (!config.events[idx]) return;
+          if (field === 'enabled') {
+            config.events[idx].enabled = el.checked;
+          } else {
+            config.events[idx][field] = el.value.trim();
+          }
+        });
+
+        document.getElementById('editorPhotosFields').querySelectorAll('[data-photo-url]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-photo-url'));
+          if (config.photos[idx]) config.photos[idx].url = el.value.trim();
+        });
+        document.getElementById('editorPhotosFields').querySelectorAll('[data-photo-cap]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-photo-cap'));
+          if (config.photos[idx]) config.photos[idx].captionBn = el.value.trim();
+        });
+      }
+
+      function openCustomizeModal() {
+        populateEditorModal();
+        customizeModal.classList.remove('hidden');
+        customizeModal.classList.add('flex');
+      }
+
+      function closeCustomizeModal() {
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+      }
+
+      document.getElementById('openCustomizeBtn').addEventListener('click', openCustomizeModal);
+      document.getElementById('footerCustomizeBtn').addEventListener('click', openCustomizeModal);
+      document.getElementById('closeCustomizeBtn').addEventListener('click', closeCustomizeModal);
+
+      cardEditorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        readFormIntoConfig();
+        saveConfigToUrl();
+        updateAllUI();
+        closeCustomizeModal();
+        showToast(lang === 'bn' ? 'কার্ড সেভ হয়েছে ও শেয়ার লিঙ্ক তৈরি হয়েছে!' : 'Card saved & shareable link updated!');
+      });
+
+      document.getElementById('resetAllDefaultsBtn').addEventListener('click', () => {
+        config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        try { localStorage.removeItem(STORAGE_KEY_CONFIG); } catch (e) {}
+        populateEditorModal();
+        saveConfigToUrl();
+        updateAllUI();
+        showToast(lang === 'bn' ? 'ডিফল্ট ডিজাইন ফিরে এসেছে' : 'Reset to default design');
+      });
+
+      // Download standalone index.html with customized config baked in for free Netlify/GitHub hosting
+      document.getElementById('downloadStandaloneHtmlBtn').addEventListener('click', () => {
+        readFormIntoConfig();
+        saveConfigToUrl();
+        updateAllUI();
+
+        let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const bakedConfig = 'const DEFAULT_CONFIG = ' + JSON.stringify(config, null, 2) + ';';
+        fullHtml = fullHtml.replace(/const DEFAULT_CONFIG = \{[\s\S]*?\n      \};/, bakedConfig);
+
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(lang === 'bn' ? 'index.html ডাউনলোড হয়েছে!' : 'index.html downloaded!');
+      });
+
+      // Copy share link
+      document.getElementById('copyInviteLinkBtn').addEventListener('click', () => {
+        const shareUrl = window.location.href;
+        const tmp = document.createElement('input');
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        tmp.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast(lang === 'bn' ? 'শেয়ার করার লিঙ্ক কপি হয়েছে!' : 'Share link copied!');
+        } catch (err) {
+          showToast(shareUrl);
+        }
+        document.body.removeChild(tmp);
+      });
+
+      // Lightbox close
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+        const lb = document.getElementById('photoLightbox');
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      });
+      document.getElementById('photoLightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'photoLightbox') {
+          e.currentTarget.classList.add('hidden');
+          e.currentTarget.classList.remove('flex');
+        }
+      });
+
+      // Language toggle buttons
+      document.getElementById('langBnBtn').addEventListener('click', () => {
+        lang = 'bn';
+        updateAllUI();
+      });
+      document.getElementById('langEnBtn').addEventListener('click', () => {
+        lang = 'en';
+        updateAllUI();
+      });
+
+      // Intersection Observer for smooth progressive scroll reveal
+      function initScrollReveals() {
+        const items = document.querySelectorAll('.story-reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-shown'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-shown');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        items.forEach((el) => obs.observe(el));
+      }
+
+      // =====================================================================
+      // INTERACTIVE STORYBOOK ILLUSTRATION ENGINE (TAP / CLICK REACTIONS)
+      // =====================================================================
+      const SCENE_REACTIONS = {
+        peek: {
+          emojis: ['🤫', '❤️', '✨', '🌸'],
+          msgBn: 'শশশ! ভেতরে দারুণ একটা দাওয়াত লুকানো আছে 🤫❤️',
+          msgEn: 'Shhh! A special invitation is waiting inside 🤫❤️',
+          notes: [523.25, 659.25, 783.99]
+        },
+        run: {
+          emojis: ['🏃‍♀️', '💨', '💕', '🎉'],
+          msgBn: 'তাড়াতাড়ি চলো, বিয়ের লগ্ন বয়ে যাচ্ছে! 💕',
+          msgEn: 'Hurry up, we are getting married! 💕',
+          notes: [440, 554.37, 659.25]
+        },
+        sitting: {
+          emojis: ['🤲', '🌸', '✨', '💖'],
+          msgBn: 'নবদম্পতির জন্য অনেক অনেক দোয়া ও ভালোবাসা 🌸',
+          msgEn: 'Sending heartfelt prayers & blessings to the couple 🌸',
+          notes: [392, 493.88, 587.33]
+        },
+        countdown: {
+          emojis: ['⌚', '💓', '⏳', '😍'],
+          msgBn: 'টিক-টক! ইমন আর এক মুহূর্তও অপেক্ষা করতে পারছে না ⌚💓',
+          msgEn: 'Tick-tock! Emon cannot wait another second ⌚💓',
+          notes: [587.33, 523.25, 659.25]
+        },
+        holud: {
+          emojis: ['🌼', '💛', '✨', '🎶'],
+          msgBn: 'গায়ে হলুদের মিষ্টি ছোঁয়া! 🌼💛',
+          msgEn: 'A golden splash of Haldi blessings! 🌼💛',
+          notes: [523.25, 587.33, 659.25, 783.99]
+        },
+        wedding: {
+          emojis: ['💍', '🌺', '💞', '✨'],
+          msgBn: 'শুভ বিবাহ ও ভালোবাসার বন্ধন 💍🌺',
+          msgEn: 'Sacred wedding vows & lifelong love 💍🌺',
+          notes: [440, 523.25, 659.25, 880]
+        },
+        boubhat: {
+          emojis: ['🍛', '😋', '🍗', '❤️'],
+          msgBn: 'আরেকটু কাচ্চি নিন! পেট ভরে খেতে হবে কিন্তু 🍛😋',
+          msgEn: 'Have another serving of Kacchi Biryani! 🍛😋',
+          notes: [392, 523.25, 659.25]
+        },
+        mehendi: {
+          emojis: ['🌿', '💚', '🍬', '✨'],
+          msgBn: 'মেহেদির রঙে রাঙা হাত আর মিষ্টি মুখ 🌿💚',
+          msgEn: 'Deep henna hues & sweet treats 🌿💚',
+          notes: [493.88, 587.33, 739.99]
+        },
+        reception: {
+          emojis: ['🎁', '🎀', '💐', '✨'],
+          msgBn: 'ডালা-কুলা নিয়ে সবাই হাজির! 🎁🎀',
+          msgEn: 'Gifts & celebrations all around! 🎁🎀',
+          notes: [523.25, 659.25, 783.99]
+        },
+        frame: {
+          emojis: ['📸', '✨', '💑', '❤️'],
+          msgBn: 'চিজ! দারুণ একটা মুহূর্ত ফ্রেমবন্দী হলো 📸✨',
+          msgEn: 'Cheese! Captured a golden memory 📸✨',
+          notes: [659.25, 880]
+        },
+        postbox: {
+          emojis: ['💌', '📮', '💕', '🕊️'],
+          msgBn: 'আপনার শুভেচ্ছা চিঠি ডাকবাক্সে পৌঁছে গেছে! 💌📮',
+          msgEn: 'Drop your RSVP letter into the red postbox! 💌📮',
+          notes: [440, 587.33, 783.99]
+        }
+      };
+
+      function playSceneChime(freqs) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.08);
+            gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + i * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.38);
+          });
+        } catch (e) {}
+      }
+
+      function triggerInteractiveScene(el) {
+        const sceneKey = el.getAttribute('data-scene') || 'peek';
+        const data = SCENE_REACTIONS[sceneKey] || SCENE_REACTIONS.peek;
+
+        // Re-trigger spring bounce animation on the SVG wrapper
+        el.classList.remove('scene-triggered');
+        void el.offsetWidth;
+        el.classList.add('scene-triggered');
+
+        // Spawn 6 playful floating emojis bursting outward from the couple
+        for (let i = 0; i < 6; i++) {
+          const span = document.createElement('span');
+          span.className = 'burst-particle';
+          span.textContent = data.emojis[i % data.emojis.length];
+          const spreadX = (i - 2.5) * 28 + (Math.random() * 14 - 7);
+          const spreadX2 = spreadX * 1.45;
+          const rot1 = (Math.random() * 30 - 15).toFixed(0) + 'deg';
+          const rot2 = (Math.random() * 50 - 25).toFixed(0) + 'deg';
+          span.style.setProperty('--dx', `${spreadX}px`);
+          span.style.setProperty('--dx2', `${spreadX2}px`);
+          span.style.setProperty('--rot', rot1);
+          span.style.setProperty('--rot2', rot2);
+          span.style.animationDelay = `${i * 0.04}s`;
+          el.appendChild(span);
+          setTimeout(() => span.remove(), 1150);
+        }
+
+        // Camera flash effect specifically for the golden picture frame scene
+        if (sceneKey === 'frame') {
+          const flash = document.createElement('div');
+          flash.className = 'fixed inset-0 bg-white/80 z-[130] pointer-events-none transition-opacity duration-300';
+          document.body.appendChild(flash);
+          requestAnimationFrame(() => {
+            flash.style.opacity = '0';
+            setTimeout(() => flash.remove(), 320);
+          });
+        }
+
+        // Focus RSVP input smoothly when tapping the postbox illustration
+        if (sceneKey === 'postbox') {
+          const nameInput = document.getElementById('rsvpNameField');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }
+
+        playSceneChime(data.notes);
+        showToast(lang === 'bn' ? data.msgBn : data.msgEn);
+      }
+
+      // Event delegation so both static and dynamically rendered event SVGs are interactive
+      document.addEventListener('click', (e) => {
+        const sceneEl = e.target.closest('.interactive-scene');
+        if (sceneEl) {
+          triggerInteractiveScene(sceneEl);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('interactive-scene')) {
+          e.preventDefault();
+          triggerInteractiveScene(e.target);
+        }
+      });
+
+      // Initialize on DOM load
+      window.addEventListener('DOMContentLoaded', () => {
+        updateAllUI();
+        initScrollReveals();
+        updateEnvelopeAnimation();
+      });
+    })();
+  </script>
+</body>
+</html>
